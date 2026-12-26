@@ -3,1883 +3,2845 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Awba</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Awba — Quiet Accountability & Reflection</title>
   <style>
-    /* Base typography & smooth transitions */
     :root {
-      --bg-primary: #090d16;
-      --bg-card: #111827;
-      --bg-elevated: #182235;
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --text-primary: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --accent-text: #041019;
+      --bg: #0f1311;
+      --surface: #171c19;
+      --surface-2: #1f2622;
+      --text: #eef2ef;
+      --muted: #a4b0a8;
+      --border: rgba(238, 242, 239, 0.12);
+      --accent: #3d8b6e;
+      --accent-soft: rgba(61, 139, 110, 0.18);
+      --accent-text: #f6faf7;
+      --danger: #c95b5b;
+      --danger-soft: rgba(201, 91, 91, 0.16);
+      --warn: #c79a4b;
+      --warn-soft: rgba(199, 154, 75, 0.16);
+      --paper: #1b221e;
+      --line: rgba(238, 242, 239, 0.08);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      --radius: 16px;
+      --radius-sm: 10px;
     }
 
-    /* Theme Presets */
-    body[data-theme="obsidian-slate"] {
-      --bg-primary: #090d16;
-      --bg-card: #111827;
-      --bg-elevated: #182235;
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --text-primary: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --accent-text: #041019;
+    [data-theme="light"] {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --surface-2: #eef1ee;
+      --text: #161a18;
+      --muted: #5b655f;
+      --border: rgba(22, 26, 24, 0.12);
+      --accent: #2c6e55;
+      --accent-soft: rgba(44, 110, 85, 0.12);
+      --accent-text: #ffffff;
+      --danger: #b44343;
+      --danger-soft: rgba(180, 67, 67, 0.12);
+      --warn: #9c7224;
+      --warn-soft: rgba(156, 114, 36, 0.12);
+      --paper: #fcfdfb;
+      --line: rgba(22, 26, 24, 0.08);
+      --shadow: 0 10px 26px rgba(22, 26, 24, 0.07);
     }
 
-    body[data-theme="midnight-emerald"] {
-      --bg-primary: #07120e;
-      --bg-card: #0d1f19;
-      --bg-elevated: #132d24;
-      --border-subtle: rgba(52, 211, 153, 0.18);
-      --text-primary: #ecfdf5;
-      --text-muted: #86b3a3;
-      --accent: #34d399;
-      --accent-soft: rgba(52, 211, 153, 0.15);
-      --accent-text: #041b13;
+    [data-theme="ivory-emerald"] {
+      --bg: #f8f5ec;
+      --surface: #fffdf8;
+      --surface-2: #efeae0;
+      --text: #14221b;
+      --muted: #4f6359;
+      --border: rgba(20, 34, 27, 0.14);
+      --accent: #185c45;
+      --accent-soft: rgba(24, 92, 69, 0.13);
+      --accent-text: #fffdf8;
+      --danger: #a83c3c;
+      --danger-soft: rgba(168, 60, 60, 0.12);
+      --warn: #9a6d1f;
+      --warn-soft: rgba(154, 109, 31, 0.12);
+      --paper: #fffdf9;
+      --line: rgba(24, 92, 69, 0.12);
+      --shadow: 0 10px 26px rgba(20, 34, 27, 0.07);
     }
 
-    body[data-theme="warm-amber"] {
-      --bg-primary: #120e09;
-      --bg-card: #1d160e;
-      --bg-elevated: #291f14;
-      --border-subtle: rgba(251, 191, 36, 0.18);
-      --text-primary: #fffbeb;
-      --text-muted: #c2ad8c;
-      --accent: #fbbf24;
-      --accent-soft: rgba(251, 191, 36, 0.15);
-      --accent-text: #1c1303;
+    [data-theme="burgundy-white"] {
+      --bg: #fbf8f9;
+      --surface: #ffffff;
+      --surface-2: #f3ecef;
+      --text: #231116;
+      --muted: #694c54;
+      --border: rgba(35, 17, 22, 0.13);
+      --accent: #6e1d34;
+      --accent-soft: rgba(110, 29, 52, 0.12);
+      --accent-text: #ffffff;
+      --danger: #a82e46;
+      --danger-soft: rgba(168, 46, 70, 0.12);
+      --warn: #8f6024;
+      --warn-soft: rgba(143, 96, 36, 0.12);
+      --paper: #fffdfd;
+      --line: rgba(110, 29, 52, 0.1);
+      --shadow: 0 10px 26px rgba(35, 17, 22, 0.07);
     }
 
-    body[data-theme="deep-cobalt"] {
-      --bg-primary: #080c1a;
-      --bg-card: #0f172e;
-      --bg-elevated: #172344;
-      --border-subtle: rgba(129, 140, 248, 0.2);
-      --text-primary: #eef2ff;
-      --text-muted: #9aa7d6;
-      --accent: #818cf8;
-      --accent-soft: rgba(129, 140, 248, 0.16);
-      --accent-text: #090c24;
+    [data-theme="midnight-mist"] {
+      --bg: #0e1522;
+      --surface: #162033;
+      --surface-2: #1e2b44;
+      --text: #e6edf7;
+      --muted: #9fb0c7;
+      --border: rgba(230, 237, 247, 0.13);
+      --accent: #4a9b8e;
+      --accent-soft: rgba(74, 155, 142, 0.18);
+      --accent-text: #f3f9f8;
+      --danger: #cf6363;
+      --danger-soft: rgba(207, 99, 99, 0.16);
+      --warn: #cca04e;
+      --warn-soft: rgba(204, 160, 78, 0.16);
+      --paper: #192439;
+      --line: rgba(230, 237, 247, 0.08);
+      --shadow: 0 12px 32px rgba(4, 8, 16, 0.36);
+    }
+
+    [data-theme="espresso-cream"] {
+      --bg: #19120e;
+      --surface: #241a14;
+      --surface-2: #31231b;
+      --text: #f3e9dc;
+      --muted: #b8a693;
+      --border: rgba(243, 233, 220, 0.13);
+      --accent: #c4864b;
+      --accent-soft: rgba(196, 134, 75, 0.18);
+      --accent-text: #1b120c;
+      --danger: #cf5e5e;
+      --danger-soft: rgba(207, 94, 94, 0.16);
+      --warn: #d4a359;
+      --warn-soft: rgba(212, 163, 89, 0.16);
+      --paper: #281d17;
+      --line: rgba(243, 233, 220, 0.08);
+      --shadow: 0 12px 32px rgba(8, 5, 3, 0.36);
     }
 
     * {
       box-sizing: border-box;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      transition: background-color 0.25s ease, color 0.25s ease;
-      overflow-x: hidden;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .awba-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 1.25rem;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+    body.modal-open {
+      overflow: hidden;
     }
 
-    .awba-elevated {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 1rem;
+    .hidden {
+      display: none !important;
     }
 
-    .awba-muted {
-      color: var(--text-muted);
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
     }
 
-    .awba-accent-btn {
-      background-color: var(--accent);
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button.primary {
+      background: var(--accent);
       color: var(--accent-text);
+      border-color: var(--accent);
       font-weight: 600;
-      transition: transform 0.12s ease, opacity 0.2s ease, filter 0.2s ease;
     }
 
-    .awba-accent-btn:hover {
-      filter: brightness(1.06);
+    button.primary:hover {
+      filter: brightness(1.05);
     }
 
-    .awba-accent-btn:active {
-      transform: scale(0.98);
+    button.ghost {
+      background: transparent;
     }
 
-    .awba-accent-pill {
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--border-subtle);
+    button.danger {
+      background: var(--danger-soft);
+      border-color: rgba(180, 67, 67, 0.35);
+      color: var(--danger);
     }
 
-    /* Subtle shake animation for invalid PIN or incomplete entry */
-    @keyframes awba-shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
+    button.small {
+      padding: 6px 10px;
+      font-size: 0.85rem;
     }
 
-    .shake-anim {
-      animation: awba-shake 0.34s ease;
-    }
-
-    /* Custom range slider styling */
-    input[type="range"].awba-slider {
-      -webkit-appearance: none;
-      appearance: none;
+    input, select, textarea {
       width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--bg-elevated);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
       outline: none;
     }
 
-    input[type="range"].awba-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--accent);
-      cursor: pointer;
-      border: 3px solid var(--bg-card);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
     }
 
-    input[type="range"].awba-slider::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
+    textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .app-shell {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 16px 72px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+    }
+
+    .nav-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+
+    .nav-tab.active {
       background: var(--accent);
-      cursor: pointer;
-      border: 3px solid var(--bg-card);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 650;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .small-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .choice-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .theme-swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .theme-swatch-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .mode-icon-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #161a18;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .mode-icon-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #000000;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+
+    .theme-dot {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+    }
+
+    .pin-gate {
+      max-width: 440px;
+      margin: 44px auto;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      background: transparent;
+    }
+
+    .pin-dot.filled {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 280px;
+      margin: 0 auto 14px;
+    }
+
+    .key-btn {
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      background: var(--surface-2);
+    }
+
+    .salah-list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .salah-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .salah-item {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .salah-item.done {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .salah-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .salah-name {
+      font-weight: 650;
+      font-size: 0.92rem;
+    }
+
+    .salah-time {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .suggestions-box {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .suggestion-btn {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      background: transparent;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .suggestion-btn:last-child {
+      border-bottom: 0;
+    }
+
+    .suggestion-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .reflection-box {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin: 10px 0 12px;
+    }
+
+    .reflection-quote {
+      font-size: 1rem;
+      margin: 0 0 6px;
+    }
+
+    .reflection-source {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .stat-val {
+      font-size: 1.3rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .cal-day {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+
+    .cal-day.today {
+      outline: 2px solid var(--accent);
+    }
+
+    .cal-day.status-clean {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .cal-day.status-urge {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+
+    .cal-day.status-slip {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .journal-notebook {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        var(--line) 28px
+      );
+    }
+
+    .journal-notebook textarea {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      line-height: 28px;
+      min-height: 168px;
+    }
+
+    .journal-notebook.ruled textarea {
+      line-height: 28px;
+    }
+
+    .journal-notebook.grid-paper {
+      background-image:
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 25px, var(--line) 26px),
+        repeating-linear-gradient(to right, transparent 0px, transparent 25px, var(--line) 26px);
+    }
+
+    .journal-notebook.grid-paper textarea {
+      line-height: 26px;
+    }
+
+    .journal-notebook.dotted {
+      background-image: radial-gradient(var(--muted) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .thread-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      margin-bottom: 10px;
+    }
+
+    .thread-msg {
+      align-self: flex-end;
+      max-width: 82%;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 9px 12px;
+      border-radius: 14px 14px 4px 14px;
+      font-size: 0.9rem;
+    }
+
+    .thread-time {
+      font-size: 0.72rem;
+      opacity: 0.8;
+      margin-top: 3px;
+      text-align: right;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-backdrop[data-layer="2"] {
+      z-index: 80;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .switch-row:last-child {
+      border-bottom: 0;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
     }
   </style>
 </head>
-<body data-theme="obsidian-slate">
-  <!-- Main Application Shell -->
-  <div id="app" class="min-h-screen w-full flex flex-col justify-between px-4 py-6 sm:px-6 md:py-8">
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 1: CLEAN MINIMAL PIN SETUP / LOCK SCREEN                        -->
-    <!-- ===================================================================== -->
-    <section id="pin-screen" class="hidden flex-1 flex flex-col items-center justify-center max-w-sm w-full mx-auto">
-      <div id="pin-box" class="w-full flex flex-col items-center text-center space-y-6">
-        <!-- Minimal brand mark & prompt -->
-        <div class="space-y-1.5">
-          <p id="pin-title" class="text-xl font-semibold tracking-tight">Awba</p>
-          <p id="pin-subtitle" class="text-sm awba-muted">Create a 4 to 6 digit PIN</p>
+<body>
+  <div id="app" class="app-shell">
+    <!-- PIN SETUP / LOCK GATE -->
+    <section id="pinGateView" class="card pin-gate hidden">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title" id="pinTitle">Awba</h1>
+          <p class="muted" id="pinSubtitle">Private local accountability space.</p>
         </div>
+        <span class="status-badge">Local Only</span>
+      </div>
 
-        <!-- PIN indicator dots -->
-        <div id="pin-dots" class="flex items-center justify-center gap-3 py-1" aria-live="polite"></div>
-
-        <!-- Feedback / error message -->
-        <p id="pin-message" class="text-xs min-h-[1.25rem] awba-muted"></p>
-
-        <!-- Numeric Keypad (4-6 digit support with Enter/Confirm & Backspace) -->
-        <div class="grid grid-cols-3 gap-3 w-full max-w-[270px] pt-1">
-          <button type="button" data-digit="1" class="pin-key h-14 rounded-2xl awba-elevated text-lg font-medium hover:brightness-110 active:scale-95 transition">1</button>
-          <button type="button" data-digit="2" class="pin-key h-14 rounded-2xl awba-elevated text-lg font-medium hover:brightness-110 active:scale-95 transition">2</button>
-          <button type="button" data-digit="3" class="pin-key h-14 rounded-2xl awba-elevated text-lg font-medium hover:brightness-110 active:scale-95 transition">3</button>
-          <button type="button" data-digit="4" class="pin-key h-14 rounded-2xl awba-elevated text-lg font-medium hover:brightness-110 active:scale-95 transition">4</button>
-          <button type="button" data-digit="5" class="pin-key h-14 rounded-2xl awba-elevated text-lg font-medium hover:brightness-110 active:scale-95 transition">5</button>
-          <button type="button" data-digit="6" class="pin-key h-14 rounded-2xl awba-elevated text-lg font-medium hover:brightness-110 active:scale-95 transition">6</button>
-          <button type="button" data-digit="7" class="pin-key h-14 rounded-2xl awba-elevated text-lg font-medium hover:brightness-110 active:scale-95 transition">7</button>
-          <button type="button" data-digit="8" class="pin-key h-14 rounded-2xl awba-elevated text-lg font-medium hover:brightness-110 active:scale-95 transition">8</button>
-          <button type="button" data-digit="9" class="pin-key h-14 rounded-2xl awba-elevated text-lg font-medium hover:brightness-110 active:scale-95 transition">9</button>
-
-          <button type="button" id="pin-back-btn" aria-label="Backspace" class="h-14 rounded-2xl awba-card text-sm awba-muted hover:text-white active:scale-95 transition flex items-center justify-center">
-            ⌫
-          </button>
-          <button type="button" data-digit="0" class="pin-key h-14 rounded-2xl awba-elevated text-lg font-medium hover:brightness-110 active:scale-95 transition">0</button>
-          <button type="button" id="pin-submit-btn" aria-label="Confirm PIN" class="h-14 rounded-2xl awba-accent-btn text-sm flex items-center justify-center">
-            ✓
-          </button>
+      <div id="pinLengthSwitch" class="field">
+        <label>PIN Length</label>
+        <div class="pill-row">
+          <button type="button" class="choice-pill active" data-pin-len="4" onclick="setPinLengthChoice(4)">4-digit PIN</button>
+          <button type="button" class="choice-pill" data-pin-len="6" onclick="setPinLengthChoice(6)">6-digit PIN</button>
         </div>
+      </div>
 
-        <!-- Secondary action during PIN setup (reset step) -->
-        <button type="button" id="pin-secondary-action" class="hidden text-xs awba-muted underline hover:opacity-80 pt-1">
-          Start PIN over
-        </button>
+      <div id="pinConfirmNotice" class="small-note hidden" style="margin-bottom:8px;"></div>
+
+      <div class="pin-dots" id="pinDots"></div>
+
+      <div class="keypad" id="pinKeypad"></div>
+
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="ghost small" onclick="clearPinEntry()">Clear</button>
+        <button type="button" class="ghost small" onclick="resetPinSetupStep()">Start Over</button>
+        <button type="button" class="danger small hidden" id="forgotPinBtn" onclick="openResetModal()">Reset Local Data</button>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- VIEW 2: 3-STEP FIRST-TIME ONBOARDING FLOW                             -->
-    <!-- ===================================================================== -->
-    <section id="onboarding-screen" class="hidden flex-1 flex flex-col justify-center max-w-2xl w-full mx-auto py-4">
-      <div class="awba-card p-6 sm:p-8 space-y-6">
-        <!-- Header & Step Progress -->
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-4" style="border-color: var(--border-subtle);">
-          <div>
-            <span class="text-xs uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full awba-accent-pill">
-              Awba Setup
-            </span>
-            <h1 id="onboard-step-title" class="text-xl sm:text-2xl font-semibold mt-2">About You & Privacy</h1>
-          </div>
-          <div class="text-xs font-medium awba-muted">
-            Step <span id="onboard-step-num">1</span> of 3
-          </div>
+    <!-- ONBOARDING VIEW -->
+    <section id="onboardingView" class="card hidden" style="max-width:620px; margin:28px auto;">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title">Set Up Awba</h1>
+          <p class="muted">Everything stays in this browser. Adjust anything later in Settings.</p>
         </div>
+      </div>
 
-        <!-- Progress bar -->
-        <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--bg-elevated);">
-          <div id="onboard-progress-bar" class="h-full transition-all duration-300" style="width: 33.33%; background-color: var(--accent);"></div>
+      <div class="field">
+        <label for="onboardName">Preferred name</label>
+        <input id="onboardName" type="text" placeholder="How would you like to be addressed?" />
+      </div>
+
+      <div class="field">
+        <label>Reflection lens</label>
+        <div class="pill-row" id="onboardModePills">
+          <button type="button" class="choice-pill active" data-mode="both" onclick="setOnboardMode('both')">Both</button>
+          <button type="button" class="choice-pill" data-mode="faith" onclick="setOnboardMode('faith')">Faith</button>
+          <button type="button" class="choice-pill" data-mode="grounded" onclick="setOnboardMode('grounded')">Grounded</button>
         </div>
+      </div>
 
-        <!-- STEP 1: About You + Zero-Access Privacy Guarantee -->
-        <div id="onboard-step-1" class="space-y-5">
-          <div class="space-y-2">
-            <label for="onboard-name-input" class="block text-sm font-medium">
-              What should we call you? <span class="awba-muted font-normal">(optional)</span>
-            </label>
-            <input
-              id="onboard-name-input"
-              type="text"
-              maxlength="40"
-              placeholder="A name, nickname, or leave blank"
-              class="w-full px-4 py-3 rounded-xl awba-elevated text-sm focus:outline-none"
-            />
-            <p class="text-xs awba-muted">
-              Used for personal greetings inside Awba. You can change this anytime in Settings.
-            </p>
-          </div>
-
-          <!-- Zero-Access Privacy Guarantee -->
-          <div class="p-4 sm:p-5 rounded-2xl awba-elevated space-y-2">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
-              <h2 class="text-sm font-semibold">Zero-Access Privacy Guarantee</h2>
-            </div>
-            <p class="text-xs sm:text-sm leading-relaxed awba-muted">
-              Everything you enter—your PIN, name, goals, mood check-ins, reflections, and journal entries—stays strictly local on this device in browser <code class="text-xs">localStorage</code>. There are no accounts, no cloud servers, and no analytics tracking your entries. <strong class="font-semibold" style="color: var(--text-primary);">Not even the developer can see your details.</strong>
-            </p>
-          </div>
-        </div>
-
-        <!-- STEP 2: Goals & Reflection Mode -->
-        <div id="onboard-step-2" class="hidden space-y-6">
-          <div class="space-y-2.5">
-            <label class="block text-sm font-medium">
-              What are you focusing on? <span class="awba-muted font-normal">(select any or add your own)</span>
-            </label>
-            <div id="onboard-preset-goals" class="flex flex-wrap gap-2"></div>
-
-            <div class="flex gap-2 pt-1">
-              <input
-                id="onboard-custom-goal-input"
-                type="text"
-                maxlength="60"
-                placeholder="Add a custom goal..."
-                class="flex-1 px-3.5 py-2.5 rounded-xl awba-elevated text-sm focus:outline-none"
-              />
-              <button
-                type="button"
-                id="onboard-add-goal-btn"
-                class="px-4 py-2.5 rounded-xl awba-elevated text-sm font-medium hover:brightness-110 transition"
-              >
-                Add
-              </button>
-            </div>
-            <div id="onboard-selected-goals-list" class="flex flex-wrap gap-2 pt-1"></div>
-          </div>
-
-          <div class="space-y-2.5">
-            <label class="block text-sm font-medium">Reflection Roll Mode</label>
-            <p class="text-xs awba-muted">
-              Awba welcomes Muslims, reverts, people stepping back from faith, and non-Muslims alike. Pick the reflections that fit you best:
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <button type="button" data-mode-choice="faith" class="onboard-mode-btn p-3.5 rounded-xl awba-elevated text-left space-y-1 transition">
-                <div class="text-sm font-semibold">Faith / Deen</div>
-                <div class="text-xs awba-muted">Qur'anic reminders, mercy, and returning.</div>
-              </button>
-              <button type="button" data-mode-choice="grounded" class="onboard-mode-btn p-3.5 rounded-xl awba-elevated text-left space-y-1 transition">
-                <div class="text-sm font-semibold">Grounded / Secular</div>
-                <div class="text-xs awba-muted">Grounding, clarity, and resilience.</div>
-              </button>
-              <button type="button" data-mode-choice="both" class="onboard-mode-btn p-3.5 rounded-xl awba-elevated text-left space-y-1 transition">
-                <div class="text-sm font-semibold">Both</div>
-                <div class="text-xs awba-muted">A mix of faith and grounded reflections.</div>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- STEP 3: Dashboard Customization & Color Theme -->
-        <div id="onboard-step-3" class="hidden space-y-6">
-          <div class="space-y-2.5">
-            <label class="block text-sm font-medium">Dashboard Sections</label>
-            <p class="text-xs awba-muted">Choose what appears on your main screen. Everything can be changed later in Settings.</p>
-            <div id="onboard-modules-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-          </div>
-
-          <div class="space-y-2.5">
-            <label class="block text-sm font-medium">Color Theme</label>
-            <div id="onboard-themes-list" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-          </div>
-        </div>
-
-        <!-- Onboarding Error / Notice -->
-        <p id="onboard-error" class="text-xs text-rose-400 hidden"></p>
-
-        <!-- Navigation Buttons -->
-        <div class="flex items-center justify-between pt-3 border-t" style="border-color: var(--border-subtle);">
-          <button
-            type="button"
-            id="onboard-prev-btn"
-            class="px-4 py-2.5 rounded-xl awba-elevated text-sm font-medium invisible"
-          >
-            Back
+      <div class="field">
+        <label>Colour theme</label>
+        <div class="pill-row" id="onboardThemePills">
+          <button type="button" class="theme-swatch-btn active" data-theme="dark" onclick="setTheme('dark')">
+            <span class="mode-icon-dark">D</span> Dark Mode
           </button>
-          <button
-            type="button"
-            id="onboard-next-btn"
-            class="px-6 py-2.5 rounded-xl awba-accent-btn text-sm"
-          >
-            Continue
+          <button type="button" class="theme-swatch-btn" data-theme="light" onclick="setTheme('light')">
+            <span class="mode-icon-light">L</span> Light Mode
+          </button>
+          <button type="button" class="theme-swatch-btn" data-theme="ivory-emerald" onclick="setTheme('ivory-emerald')">
+            <span class="theme-dot" style="background:#185c45;"></span> Ivory &amp; Emerald
+          </button>
+          <button type="button" class="theme-swatch-btn" data-theme="burgundy-white" onclick="setTheme('burgundy-white')">
+            <span class="theme-dot" style="background:#6e1d34;"></span> Burgundy &amp; Soft White
+          </button>
+          <button type="button" class="theme-swatch-btn" data-theme="midnight-mist" onclick="setTheme('midnight-mist')">
+            <span class="theme-dot" style="background:#4a9b8e;"></span> Midnight Navy &amp; Mist
+          </button>
+          <button type="button" class="theme-swatch-btn" data-theme="espresso-cream" onclick="setTheme('espresso-cream')">
+            <span class="theme-dot" style="background:#c4864b;"></span> Warm Espresso &amp; Cream
           </button>
         </div>
       </div>
+
+      <div class="switch-row">
+        <div>
+          <div><strong>Daily Bounce-Back Calendar</strong></div>
+          <div class="small-note">Optional day-by-day tracking on Home for clean runs, urges, and slips.</div>
+        </div>
+        <input type="checkbox" id="onboardCalendarToggle" checked style="width:auto;" />
+      </div>
+
+      <div class="switch-row" style="margin-bottom:16px;">
+        <div>
+          <div><strong>Daily Gratitude Line in Journal</strong></div>
+          <div class="small-note">Optional daily note for something steady or appreciated.</div>
+        </div>
+        <input type="checkbox" id="onboardGratitudeToggle" checked style="width:auto;" />
+      </div>
+
+      <button type="button" class="primary" onclick="completeOnboarding()">Continue into Awba</button>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- VIEW 3: UNLOCKED AWBA WORKSPACE (DASHBOARD / JOURNAL / SETTINGS)      -->
-    <!-- ===================================================================== -->
-    <section id="main-screen" class="hidden flex-1 max-w-4xl w-full mx-auto space-y-6">
-      <!-- Top Bar -->
-      <header class="flex flex-wrap items-center justify-between gap-4 pb-2 border-b" style="border-color: var(--border-subtle);">
-        <div class="space-y-0.5">
-          <div class="flex items-center gap-2.5">
-            <span class="text-lg font-bold tracking-tight">Awba</span>
-            <span id="mode-badge" class="text-xs px-2.5 py-0.5 rounded-full awba-accent-pill font-medium">Both</span>
-          </div>
-          <h1 id="greeting-heading" class="text-xl sm:text-2xl font-semibold">Welcome back</h1>
+    <!-- MAIN APPLICATION -->
+    <div id="mainApp" class="hidden">
+      <header class="topbar">
+        <div class="brand-block">
+          <span class="brand-name">Awba</span>
+          <span class="brand-sub" id="greetingText">Welcome</span>
         </div>
-
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            data-tab="dashboard"
-            class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition"
-          >
-            Dashboard
-          </button>
-          <button
-            type="button"
-            data-tab="journal"
-            class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition"
-          >
-            Journal
-          </button>
-          <button
-            type="button"
-            data-tab="settings"
-            class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition"
-          >
-            Settings
-          </button>
-          <button
-            type="button"
-            id="lock-now-btn"
-            class="px-3.5 py-2 rounded-xl awba-elevated text-xs sm:text-sm font-medium hover:brightness-110 transition"
-          >
-            Lock
-          </button>
+        <div class="topbar-actions">
+          <button type="button" class="small" onclick="openGroundingModal(0)">Grounding</button>
+          <button type="button" class="small" onclick="openDelayModal()">Delay Timer</button>
+          <button type="button" class="small" onclick="lockApp()">Lock</button>
         </div>
       </header>
 
-      <!-- SUB-TAB A: DASHBOARD -->
-      <div id="tab-dashboard" class="space-y-5">
-        <!-- Module 1: Mood, Urge & Reflection Roll -->
-        <div id="mod-reflection-roll" class="awba-card p-5 sm:p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+      <nav class="nav-tabs" aria-label="Sections">
+        <button type="button" class="nav-tab active" data-tab="home" onclick="switchTab('home')">Home</button>
+        <button type="button" class="nav-tab" data-tab="salah" onclick="switchTab('salah')">Salah</button>
+        <button type="button" class="nav-tab" data-tab="journal" onclick="switchTab('journal')">Journal</button>
+        <button type="button" class="nav-tab" data-tab="summary" onclick="switchTab('summary')">Summary</button>
+        <button type="button" class="nav-tab" data-tab="settings" onclick="switchTab('settings')">Settings</button>
+      </nav>
+
+      <!-- TAB: HOME -->
+      <section id="tab-home" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
             <div>
-              <h2 class="text-base sm:text-lg font-semibold">Check-In & Reflection Roll</h2>
-              <p class="text-xs awba-muted">Log where your head and urges are right now, then roll a tailored reflection.</p>
+              <h2 class="card-title">Check-In</h2>
+              <p class="muted" id="todayDateLabel"></p>
             </div>
-            <span class="text-xs awba-muted">Local only</span>
+            <span class="status-badge" id="streakBadge">Clean run: 0d</span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <!-- Mood Selector -->
-            <div class="space-y-2">
-              <label class="block text-xs font-semibold uppercase tracking-wider awba-muted">Current Mood</label>
-              <div id="mood-options" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
-            </div>
-
-            <!-- Urge Level Slider -->
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <label for="urge-slider" class="text-xs font-semibold uppercase tracking-wider awba-muted">Urge Intensity</label>
-                <span id="urge-value-label" class="text-sm font-semibold px-2.5 py-0.5 rounded-full awba-accent-pill">3 / 10</span>
-              </div>
-              <input id="urge-slider" type="range" min="0" max="10" value="3" class="awba-slider" />
-              <div class="flex justify-between text-[11px] awba-muted">
-                <span>0 — Calm / Low</span>
-                <span>5 — Noticeable</span>
-                <span>10 — Intense</span>
-              </div>
+          <div class="field">
+            <label>How are you feeling right now?</label>
+            <div class="pill-row" id="moodPills">
+              <button type="button" class="choice-pill active" data-mood="Steady" onclick="selectMood('Steady')">Steady</button>
+              <button type="button" class="choice-pill" data-mood="Happy" onclick="selectMood('Happy')">Happy</button>
+              <button type="button" class="choice-pill" data-mood="Heavy" onclick="selectMood('Heavy')">Heavy</button>
+              <button type="button" class="choice-pill" data-mood="Anxious" onclick="selectMood('Anxious')">Anxious</button>
+              <button type="button" class="choice-pill" data-mood="Numb" onclick="selectMood('Numb')">Numb</button>
+              <button type="button" class="choice-pill" data-mood="Restless" onclick="selectMood('Restless')">Restless</button>
             </div>
           </div>
 
-          <!-- Optional quick note to save with check-in -->
-          <div class="space-y-1.5">
-            <label for="checkin-note-input" class="block text-xs font-medium awba-muted">
-              Optional quick note (saved privately in your local log when you submit)
-            </label>
-            <input
-              id="checkin-note-input"
-              type="text"
-              maxlength="180"
-              placeholder="What's weighing on you or pulling at you?"
-              class="w-full px-4 py-2.5 rounded-xl awba-elevated text-sm focus:outline-none"
-            />
+          <div class="field">
+            <label for="intensityRange">Urge / pressure level: <strong id="intensityValue">4</strong>/10</label>
+            <input id="intensityRange" type="range" min="1" max="10" value="4" oninput="onIntensityInput(this.value)" />
           </div>
 
-          <!-- Submit & Roll Reflection CTA -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              id="roll-reflection-btn"
-              class="px-5 py-3 rounded-xl awba-accent-btn text-sm"
-            >
-              Submit & Roll Reflection
-            </button>
-            <span id="roll-status-msg" class="text-xs awba-muted"></span>
-          </div>
-
-          <!-- Reflection Result Box -->
-          <div id="reflection-output-card" class="p-4 sm:p-5 rounded-2xl awba-elevated space-y-2 border-l-4" style="border-left-color: var(--accent);">
-            <div class="flex items-center justify-between gap-2">
-              <span id="reflection-category-tag" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">
-                Ready to Roll
-              </span>
-              <span id="reflection-context-tag" class="text-xs awba-muted"></span>
+          <div class="field">
+            <label>Context / trigger tags (optional)</label>
+            <div class="pill-row" id="triggerPills">
+              <button type="button" class="choice-pill" data-trigger="Late night" onclick="toggleTrigger('Late night')">Late night</button>
+              <button type="button" class="choice-pill" data-trigger="Alone" onclick="toggleTrigger('Alone')">Alone</button>
+              <button type="button" class="choice-pill" data-trigger="Boredom" onclick="toggleTrigger('Boredom')">Boredom</button>
+              <button type="button" class="choice-pill" data-trigger="Stress" onclick="toggleTrigger('Stress')">Stress</button>
+              <button type="button" class="choice-pill" data-trigger="Restless" onclick="toggleTrigger('Restless')">Restless</button>
+              <button type="button" class="choice-pill" data-trigger="Social" onclick="toggleTrigger('Social')">Social</button>
+              <button type="button" class="choice-pill" data-trigger="After a long day" onclick="toggleTrigger('After a long day')">After a long day</button>
             </div>
-            <p id="reflection-quote-text" class="text-sm sm:text-base leading-relaxed">
-              Pick your mood and urge level above, then tap <strong>Submit & Roll Reflection</strong> for a message matched to where you are right now.
-            </p>
-            <p id="reflection-prompt-text" class="text-xs awba-muted pt-1"></p>
+          </div>
+
+          <div class="field">
+            <label for="checkinNote">Brief note (optional)</label>
+            <input id="checkinNote" type="text" placeholder="Anything worth noting in one line?" />
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="primary" onclick="saveCheckIn()">Save Check-In</button>
+            <button type="button" onclick="openDelayModal()">Start Delay Timer</button>
           </div>
         </div>
 
-        <!-- Module 2: Goals & Focus Areas -->
-        <div id="mod-goals" class="awba-card p-5 sm:p-6 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base sm:text-lg font-semibold">Your Focus & Goals</h2>
-            <button type="button" id="jump-goals-settings-btn" class="text-xs underline awba-muted hover:opacity-80">
-              Edit goals
-            </button>
-          </div>
-          <div id="dashboard-goals-list" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <!-- Module 3: Bounce-Back & Return Tracker -->
-        <div id="mod-bounce-back" class="awba-card p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="card">
+          <div class="card-header">
             <div>
-              <h2 class="text-base sm:text-lg font-semibold">Bounce-Back & Return</h2>
-              <p class="text-xs awba-muted">Returning counts. Every reset is part of learning, not proof of failure.</p>
+              <h2 class="card-title">Reflection</h2>
+              <p class="muted" id="reflectionModeSubtitle">Grounded &amp; Faith rotation</p>
             </div>
-            <button type="button" id="log-return-btn" class="px-3.5 py-2 rounded-xl awba-elevated text-xs font-semibold hover:brightness-110 transition">
-              + Log a Return
-            </button>
+            <button type="button" class="small" onclick="rollReflection()">New Reflection</button>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="p-4 rounded-2xl awba-elevated">
-              <div class="text-xs awba-muted">Check-Ins Logged</div>
-              <div id="stat-checkins-count" class="text-2xl font-bold mt-1">0</div>
-            </div>
-            <div class="p-4 rounded-2xl awba-elevated">
-              <div class="text-xs awba-muted">Returns Recorded</div>
-              <div id="stat-returns-count" class="text-2xl font-bold mt-1">0</div>
-            </div>
-            <div class="p-4 rounded-2xl awba-elevated">
-              <div class="text-xs awba-muted">Latest Mood</div>
-              <div id="stat-latest-mood" class="text-2xl font-bold mt-1">—</div>
-            </div>
+          <div class="reflection-box">
+            <p class="reflection-quote" id="reflectionText"></p>
+            <div class="reflection-source" id="reflectionSource"></div>
           </div>
         </div>
 
-        <!-- Module 4: Quick Grounding Reset -->
-        <div id="mod-grounding" class="awba-card p-5 sm:p-6 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="card">
+          <div class="card-header">
             <div>
-              <h2 class="text-base sm:text-lg font-semibold">Quick Grounding Pause</h2>
-              <p class="text-xs awba-muted">When urges spike or thoughts spiral, step through a short pause.</p>
+              <h2 class="card-title">What Helped Last Time</h2>
+              <p class="muted">Practical anchors you have saved for hard moments.</p>
             </div>
-            <button type="button" id="next-grounding-step-btn" class="px-4 py-2 rounded-xl awba-accent-btn text-xs">
-              Next Step
-            </button>
           </div>
-          <div class="p-4 rounded-2xl awba-elevated space-y-1">
-            <div id="grounding-step-label" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--accent);">
-              Step 1 of 4 — Feet on the Floor
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <input id="newWinInput" type="text" placeholder="e.g., Step outside for five minutes, make tea, pray..." />
+            <button type="button" class="small primary" onclick="addHelpfulWin()">Add</button>
+          </div>
+          <div id="helpfulWinsList" class="pill-row"></div>
+        </div>
+
+        <div id="homeCalendarCard" class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Daily Progress &amp; Bounce-Back Calendar</h2>
+              <p class="muted">Urge days keep your active clean run going. Slips pause the run; returning counts as a bounce-back.</p>
             </div>
-            <p id="grounding-step-text" class="text-sm leading-relaxed">
-              Press both feet firmly into the floor. Notice the weight of your body supported right now—you do not have to solve the whole week in this second.
-            </p>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button type="button" class="small" onclick="shiftCalendarMonth(-1)">Prev</button>
+              <span class="status-badge" id="calendarMonthLabel"></span>
+              <button type="button" class="small" onclick="shiftCalendarMonth(1)">Next</button>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-val" id="statCurrentRun">0d</div>
+              <div class="stat-label">Active Clean Run</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statBestRun">0d</div>
+              <div class="stat-label">Longest Run</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statBounceBacks">0</div>
+              <div class="stat-label">Bounce-Backs</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statCleanDays">0</div>
+              <div class="stat-label">Clean / Held Days</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Mark selected day (<strong id="selectedCalDateLabel"></strong>)</label>
+            <div class="pill-row">
+              <button type="button" class="choice-pill" onclick="setDayStatus(selectedCalDate, 'clean')">Clean / Held</button>
+              <button type="button" class="choice-pill" onclick="setDayStatus(selectedCalDate, 'urge')">Urge / Resisted</button>
+              <button type="button" class="choice-pill" onclick="setDayStatus(selectedCalDate, 'slip')">Slip</button>
+              <button type="button" class="choice-pill" onclick="setDayStatus(selectedCalDate, 'none')">Clear</button>
+            </div>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB: SALAH -->
+      <section id="tab-salah" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Daily Salah Checklist</h2>
+              <p class="muted" id="salahLocationSummary">Set an area or mosque to load prayer times.</p>
+            </div>
+            <button type="button" class="small" onclick="copySalahTimings()">Copy Timings</button>
+          </div>
+
+          <div class="salah-list" id="salahChecklist"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Region, Mosque &amp; Timings</h2>
+              <p class="muted" id="salahLookupStatus">Ready</p>
+            </div>
+            <button type="button" class="small primary" onclick="useCurrentLocationForSalah()">Use My Location</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="salahAreaInput">Area / City / Postcode</label>
+              <input id="salahAreaInput" type="text" placeholder="e.g., West Hampstead, London" oninput="onSalahSearchInput()" />
+            </div>
+            <div class="field">
+              <label for="salahMosqueInput">Local Mosque / Reference</label>
+              <input id="salahMosqueInput" type="text" placeholder="Search or pick a nearby mosque" oninput="onSalahSearchInput()" />
+            </div>
+          </div>
+
+          <div id="mosqueSuggestionsBox" class="suggestions-box hidden"></div>
+
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="field">
+              <label for="salahMethodSelect">Calculation Method</label>
+              <select id="salahMethodSelect" onchange="onSalahConfigChanged()">
+                <option value="2">ISNA (North America)</option>
+                <option value="3">Muslim World League</option>
+                <option value="4">Umm Al-Qura, Makkah</option>
+                <option value="5">Egyptian General Authority</option>
+                <option value="15">Moonsighting Committee Worldwide</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="salahOffsetInput">Jama'ah / Timing Offset (minutes)</label>
+              <input id="salahOffsetInput" type="number" min="-60" max="60" step="1" value="0" onchange="onSalahConfigChanged()" />
+            </div>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <div><strong>Subtle In-App &amp; Browser Reminders</strong></div>
+              <div class="small-note">Quiet visual nudge when in Awba (no sound).</div>
+            </div>
+            <input type="checkbox" id="salahNudgeToggle" onchange="toggleSalahNudges(this.checked)" style="width:auto;" />
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="primary small" onclick="refreshSalahTimings(true)">Refresh Timings</button>
+            <button type="button" class="small" onclick="findMosquesAndAreas()">Search Nearby Mosques</button>
           </div>
         </div>
+      </section>
+
+      <!-- TAB: JOURNAL -->
+      <section id="tab-journal" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Journal</h2>
+              <p class="muted">Choose a notebook page or a message thread. Saved locally.</p>
+            </div>
+            <div class="pill-row">
+              <button type="button" class="choice-pill active" id="jFormatNotebookBtn" onclick="setJournalFormat('notebook')">Notebook</button>
+              <button type="button" class="choice-pill" id="jFormatThreadBtn" onclick="setJournalFormat('thread')">Text Thread</button>
+            </div>
+          </div>
+
+          <div id="notebookControls" class="field">
+            <label>Notebook paper style</label>
+            <div class="pill-row">
+              <button type="button" class="choice-pill active" data-paper="ruled" onclick="setNotebookStyle('ruled')">Ruled</button>
+              <button type="button" class="choice-pill" data-paper="grid-paper" onclick="setNotebookStyle('grid-paper')">Grid</button>
+              <button type="button" class="choice-pill" data-paper="dotted" onclick="setNotebookStyle('dotted')">Dotted</button>
+            </div>
+          </div>
+
+          <div id="journalNotebookPanel">
+            <div class="journal-notebook ruled" id="journalPaperSurface">
+              <textarea id="journalNotebookText" placeholder="Write freely without editing yourself..."></textarea>
+            </div>
+            <div id="journalGratitudeRow" class="field" style="margin-top:12px;">
+              <label for="journalGratitudeInput">One thing you are grateful for today (optional)</label>
+              <input id="journalGratitudeInput" type="text" placeholder="Something small, steady, or appreciated today..." />
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="small-note" id="journalSavedStatus">Saved locally</span>
+              <button type="button" class="primary" onclick="saveNotebookEntry()">Save Entry</button>
+            </div>
+          </div>
+
+          <div id="journalThreadPanel" class="hidden">
+            <div class="thread-list" id="journalThreadList"></div>
+            <div style="display:flex; gap:8px;">
+              <input id="threadMessageInput" type="text" placeholder="Send a quick thought to yourself..." onkeydown="if(event.key==='Enter') addThreadMessage()" />
+              <button type="button" class="primary" onclick="addThreadMessage()">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:10px;">Recent Notebook Entries</h3>
+          <div id="recentNotebookEntries" class="muted">No saved notebook entries yet.</div>
+        </div>
+      </section>
+
+      <!-- TAB: SUMMARY -->
+      <section id="tab-summary" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Pattern &amp; Steady Summary</h2>
+              <p class="muted">Observations across your check-ins and calendar.</p>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-val" id="sumCheckinsCount">0</div>
+              <div class="stat-label">Check-Ins Logged</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="sumAvgIntensity">—</div>
+              <div class="stat-label">Avg Pressure (1–10)</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="sumTopTrigger">None yet</div>
+              <div class="stat-label">Most Common Tag</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="sumBounceCount">0</div>
+              <div class="stat-label">Bounce-Backs</div>
+            </div>
+          </div>
+
+          <div id="summaryInsights" class="muted">Log a few check-ins or calendar days to see clear patterns here.</div>
+        </div>
+      </section>
+
+      <!-- TAB: SETTINGS -->
+      <section id="tab-settings" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:12px;">Preferences &amp; Appearance</h2>
+
+          <div class="field">
+            <label for="settingsNameInput">Preferred name</label>
+            <input id="settingsNameInput" type="text" onchange="updatePreferredName(this.value)" />
+          </div>
+
+          <div class="field">
+            <label>Reflection lens</label>
+            <div class="pill-row" id="settingsModePills">
+              <button type="button" class="choice-pill" data-mode="both" onclick="setReflectionMode('both')">Both</button>
+              <button type="button" class="choice-pill" data-mode="faith" onclick="setReflectionMode('faith')">Faith</button>
+              <button type="button" class="choice-pill" data-mode="grounded" onclick="setReflectionMode('grounded')">Grounded</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Colour theme</label>
+            <div class="pill-row" id="settingsThemePills">
+              <button type="button" class="theme-swatch-btn" data-theme="dark" onclick="setTheme('dark')">
+                <span class="mode-icon-dark">D</span> Dark Mode
+              </button>
+              <button type="button" class="theme-swatch-btn" data-theme="light" onclick="setTheme('light')">
+                <span class="mode-icon-light">L</span> Light Mode
+              </button>
+              <button type="button" class="theme-swatch-btn" data-theme="ivory-emerald" onclick="setTheme('ivory-emerald')">
+                <span class="theme-dot" style="background:#185c45;"></span> Ivory &amp; Emerald
+              </button>
+              <button type="button" class="theme-swatch-btn" data-theme="burgundy-white" onclick="setTheme('burgundy-white')">
+                <span class="theme-dot" style="background:#6e1d34;"></span> Burgundy &amp; Soft White
+              </button>
+              <button type="button" class="theme-swatch-btn" data-theme="midnight-mist" onclick="setTheme('midnight-mist')">
+                <span class="theme-dot" style="background:#4a9b8e;"></span> Midnight Navy &amp; Mist
+              </button>
+              <button type="button" class="theme-swatch-btn" data-theme="espresso-cream" onclick="setTheme('espresso-cream')">
+                <span class="theme-dot" style="background:#c4864b;"></span> Warm Espresso &amp; Cream
+              </button>
+            </div>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <div><strong>Daily Bounce-Back Calendar</strong></div>
+              <div class="small-note">Show the calendar on the Home tab.</div>
+            </div>
+            <input type="checkbox" id="settingsCalendarToggle" onchange="toggleCalendarFeature(this.checked)" style="width:auto;" />
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <div><strong>Daily Gratitude Line</strong></div>
+              <div class="small-note">Show the optional daily gratitude field in the Journal.</div>
+            </div>
+            <input type="checkbox" id="settingsGratitudeToggle" onchange="toggleGratitudeFeature(this.checked)" style="width:auto;" />
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:8px;">Custom Reflections</h2>
+          <p class="muted" style="margin-bottom:10px;">Add your own verses, reminders, or grounded lines to mix into rolls.</p>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="customRefText">Reflection text</label>
+              <input id="customRefText" type="text" placeholder="Write a reminder or verse..." />
+            </div>
+            <div class="field">
+              <label for="customRefSource">Source / tag (optional)</label>
+              <input id="customRefSource" type="text" placeholder="e.g., Personal note or Surah" />
+            </div>
+          </div>
+          <button type="button" class="small primary" onclick="addCustomReflection()">Add Reflection</button>
+          <div id="customReflectionsList" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;">Backup &amp; Data</h2>
+          <p class="muted" style="margin-bottom:12px;">Export a JSON backup of your local data or restore from a file.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="small" onclick="exportBackupJson()">Export Backup (JSON)</button>
+            <button type="button" class="small" onclick="document.getElementById('importBackupInput').click()">Import Backup</button>
+            <input id="importBackupInput" type="file" accept="application/json" class="hidden" onchange="importBackupJson(event)" />
+            <button type="button" class="danger small" onclick="openResetModal()">Reset All Local Data</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- HIGH PRESSURE SUPPORT MODAL (8-10 for Heavy, Anxious, Numb, Restless) -->
+  <div id="supportModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'supportModal')">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title" id="supportModalTitle">Stay With This Moment</h3>
+          <p class="muted" id="supportModalSubtitle"></p>
+        </div>
+        <button type="button" class="small ghost" onclick="closeModal('supportModal')">Close</button>
+      </div>
+      <p id="supportModalMessage" style="margin-top:0;"></p>
+      <div id="supportModalWins" class="reflection-box hidden"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+        <button type="button" class="primary small" onclick="closeModal('supportModal'); openDelayModal();">5-Min Delay Timer</button>
+        <button type="button" class="small" onclick="closeModal('supportModal'); openGroundingModal(0);">Grounding Steps</button>
+        <button type="button" class="small ghost" onclick="closeModal('supportModal')">I'm Okay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUNDING CAROUSEL MODAL -->
+  <div id="groundingModal" class="modal-backdrop hidden" data-layer="2" onclick="closeModalOnBackdrop(event, 'groundingModal')">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title" id="groundingStepTitle">Grounding</h3>
+          <p class="muted" id="groundingStepCounter"></p>
+        </div>
+        <button type="button" class="small ghost" onclick="closeModal('groundingModal')">Close</button>
+      </div>
+      <div class="reflection-box">
+        <p class="reflection-quote" id="groundingStepBody"></p>
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:8px;">
+        <button type="button" class="small" onclick="stepGrounding(-1)">Previous</button>
+        <button type="button" class="primary small" onclick="stepGrounding(1)">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELAY TIMER MODAL -->
+  <div id="delayModal" class="modal-backdrop hidden" data-layer="2" onclick="closeModalOnBackdrop(event, 'delayModal')">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Pause &amp; Delay Timer</h3>
+          <p class="muted">Give the wave room to pass before deciding.</p>
+        </div>
+        <button type="button" class="small ghost" onclick="closeModal('delayModal')">Close</button>
       </div>
 
-      <!-- SUB-TAB B: PRIVATE LOCAL JOURNAL & LOG HISTORY -->
-      <div id="tab-journal" class="hidden space-y-5">
-        <div class="awba-card p-5 sm:p-6 space-y-4">
-          <div>
-            <h2 class="text-lg font-semibold">Private Journal Entry</h2>
-            <p class="text-xs awba-muted">Stored only in your browser on this device. Nothing leaves your phone or computer.</p>
-          </div>
-
-          <textarea
-            id="journal-textarea"
-            rows="4"
-            maxlength="2000"
-            placeholder="Write freely without judgment..."
-            class="w-full p-4 rounded-2xl awba-elevated text-sm leading-relaxed focus:outline-none"
-          ></textarea>
-
-          <div class="flex items-center justify-between gap-3">
-            <span id="journal-status" class="text-xs awba-muted"></span>
-            <button type="button" id="save-journal-btn" class="px-5 py-2.5 rounded-xl awba-accent-btn text-sm">
-              Save Entry
-            </button>
-          </div>
-        </div>
-
-        <div class="awba-card p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-semibold">Saved Entries & Check-Ins</h3>
-            <span id="history-count-label" class="text-xs awba-muted">0 items</span>
-          </div>
-          <div id="history-list" class="space-y-3"></div>
-        </div>
+      <div class="pill-row" style="margin-bottom:12px;">
+        <button type="button" class="choice-pill active" id="delayPreset5" onclick="setDelayDuration(300)">5 Minutes</button>
+        <button type="button" class="choice-pill" id="delayPreset10" onclick="setDelayDuration(600)">10 Minutes</button>
       </div>
 
-      <!-- SUB-TAB C: SETTINGS -->
-      <div id="tab-settings" class="hidden space-y-5">
-        <div class="awba-card p-5 sm:p-6 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-4" style="border-color: var(--border-subtle);">
-            <div>
-              <h2 class="text-lg font-semibold">Settings & Customization</h2>
-              <p class="text-xs awba-muted">Adjust your profile, goals, reflection mode, dashboard layout, theme, or PIN.</p>
-            </div>
-            <button type="button" id="reopen-wizard-btn" class="px-3.5 py-2 rounded-xl awba-elevated text-xs font-medium hover:brightness-110 transition">
-              Re-run Setup Wizard
-            </button>
-          </div>
-
-          <!-- Name / Display Name -->
-          <div class="space-y-2">
-            <label for="settings-name-input" class="block text-sm font-medium">Name / What You Want to Be Known As</label>
-            <div class="flex gap-2">
-              <input
-                id="settings-name-input"
-                type="text"
-                maxlength="40"
-                placeholder="Optional display name"
-                class="flex-1 px-4 py-2.5 rounded-xl awba-elevated text-sm focus:outline-none"
-              />
-              <button type="button" id="settings-save-name-btn" class="px-4 py-2.5 rounded-xl awba-accent-btn text-xs">
-                Save
-              </button>
-            </div>
-          </div>
-
-          <!-- Reflection Mode -->
-          <div class="space-y-2">
-            <label class="block text-sm font-medium">Reflection Roll Mode</label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <button type="button" data-settings-mode="faith" class="settings-mode-btn p-3 rounded-xl awba-elevated text-left">
-                <div class="text-sm font-semibold">Faith / Deen</div>
-                <div class="text-xs awba-muted">Qur'anic & faith reflections</div>
-              </button>
-              <button type="button" data-settings-mode="grounded" class="settings-mode-btn p-3 rounded-xl awba-elevated text-left">
-                <div class="text-sm font-semibold">Grounded / Secular</div>
-                <div class="text-xs awba-muted">Grounding & resilience</div>
-              </button>
-              <button type="button" data-settings-mode="both" class="settings-mode-btn p-3 rounded-xl awba-elevated text-left">
-                <div class="text-sm font-semibold">Both</div>
-                <div class="text-xs awba-muted">Blended reflections</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Goals Management -->
-          <div id="settings-goals-section" class="space-y-2.5">
-            <label class="block text-sm font-medium">Goals & Focus Areas</label>
-            <div id="settings-preset-goals" class="flex flex-wrap gap-2"></div>
-            <div class="flex gap-2 pt-1">
-              <input
-                id="settings-custom-goal-input"
-                type="text"
-                maxlength="60"
-                placeholder="Add custom goal..."
-                class="flex-1 px-3.5 py-2 rounded-xl awba-elevated text-sm focus:outline-none"
-              />
-              <button type="button" id="settings-add-goal-btn" class="px-4 py-2 rounded-xl awba-elevated text-xs font-semibold">
-                Add
-              </button>
-            </div>
-            <div id="settings-active-goals" class="flex flex-wrap gap-2 pt-1"></div>
-          </div>
-
-          <!-- Dashboard Modules -->
-          <div class="space-y-2.5">
-            <label class="block text-sm font-medium">Visible Dashboard Modules</label>
-            <div id="settings-modules-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-          </div>
-
-          <!-- Color Themes -->
-          <div class="space-y-2.5">
-            <label class="block text-sm font-medium">Color Theme</label>
-            <div id="settings-themes-list" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-          </div>
-
-          <!-- Change PIN -->
-          <div class="p-4 rounded-2xl awba-elevated space-y-3">
-            <div class="text-sm font-semibold">Change PIN (4–6 Digits)</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input
-                id="change-pin-new"
-                type="password"
-                inputmode="numeric"
-                maxlength="6"
-                placeholder="New 4–6 digit PIN"
-                class="px-3.5 py-2.5 rounded-xl awba-card text-sm focus:outline-none"
-              />
-              <input
-                id="change-pin-confirm"
-                type="password"
-                inputmode="numeric"
-                maxlength="6"
-                placeholder="Confirm new PIN"
-                class="px-3.5 py-2.5 rounded-xl awba-card text-sm focus:outline-none"
-              />
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <span id="change-pin-status" class="text-xs awba-muted"></span>
-              <button type="button" id="change-pin-btn" class="px-4 py-2 rounded-xl awba-accent-btn text-xs">
-                Update PIN
-              </button>
-            </div>
-          </div>
-
-          <!-- Privacy Note & Wipe Local Data -->
-          <div class="p-4 rounded-2xl awba-elevated space-y-3 border border-rose-500/30">
-            <div class="text-xs awba-muted leading-relaxed">
-              <strong style="color: var(--text-primary);">Zero-Access Privacy:</strong> All your data lives strictly in this browser's <code class="text-xs">localStorage</code>. Not even the developer can view your data. Wiping local data permanently erases your PIN, goals, journal, and preferences from this device.
-            </div>
-            <div class="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                id="wipe-data-btn"
-                class="px-4 py-2 rounded-xl bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-semibold transition"
-              >
-                Wipe All Local Data
-              </button>
-              <button
-                type="button"
-                id="confirm-wipe-btn"
-                class="hidden px-4 py-2 rounded-xl bg-rose-800 text-white text-xs font-semibold transition"
-              >
-                Click Again to Confirm Wipe
-              </button>
-              <span id="wipe-status-msg" class="text-xs text-rose-300"></span>
-            </div>
-          </div>
-        </div>
+      <div style="text-align:center; padding:14px 0;">
+        <div style="font-size:2.2rem; font-weight:700; font-variant-numeric:tabular-nums;" id="delayCountdownLabel">05:00</div>
+        <p class="muted" id="delayPromptText">Unclench your jaw, drop your shoulders, and breathe slowly.</p>
       </div>
-    </section>
 
-    <!-- Subtle Footer -->
-    <footer class="max-w-4xl w-full mx-auto pt-8 text-center text-xs awba-muted">
-      Awba — Private, local-first accountability & grounding. Stored only on your device.
-    </footer>
+      <div style="display:flex; justify-content:center; gap:8px;">
+        <button type="button" class="primary small" id="delayStartPauseBtn" onclick="toggleDelayTimer()">Start</button>
+        <button type="button" class="small" onclick="resetDelayTimer()">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST-SLIP FOLLOW-UP MODAL -->
+  <div id="slipFollowupModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'slipFollowupModal')">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Steady Reset</h3>
+          <p class="muted">A rough day does not erase what you have learned.</p>
+        </div>
+        <button type="button" class="small ghost" onclick="closeModal('slipFollowupModal')">Close</button>
+      </div>
+      <div class="field">
+        <label for="slipTriggerNote">What set that off?</label>
+        <input id="slipTriggerNote" type="text" placeholder="e.g., Tired late at night, skipped meals, stress" />
+      </div>
+      <div class="field">
+        <label for="slipNextStepNote">One small step for today</label>
+        <input id="slipNextStepNote" type="text" placeholder="e.g., Leave phone outside the room at 11pm" />
+      </div>
+      <button type="button" class="primary small" onclick="saveSlipFollowup()">Save &amp; Move Forward</button>
+    </div>
+  </div>
+
+  <!-- FIRST-TIME PIN CONFIRMATION CARD -->
+  <div id="pinSaveModal" class="modal-backdrop hidden" data-layer="2">
+    <div class="modal-card">
+      <h3 class="card-title" style="margin-bottom:8px;">Save Your PIN</h3>
+      <p class="muted" style="margin-top:0;">
+        Awba stores your PIN and entries locally on this device only. Take a screenshot or write this down so you do not get locked out.
+      </p>
+      <div class="reflection-box" style="text-align:center;">
+        <div class="small-note">YOUR NEW PIN</div>
+        <div id="savedPinDisplay" style="font-size:1.7rem; font-weight:700; letter-spacing:0.25em; margin-top:4px;"></div>
+      </div>
+      <button type="button" class="primary" style="width:100%;" onclick="acknowledgeSavedPin()">I Have Saved My PIN</button>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="resetModal" class="modal-backdrop hidden" data-layer="2" onclick="closeModalOnBackdrop(event, 'resetModal')">
+    <div class="modal-card">
+      <h3 class="card-title" style="margin-bottom:8px;">Reset Local Data?</h3>
+      <p class="muted" style="margin-top:0;">
+        This permanently removes your PIN, check-ins, journal entries, calendar history, and settings from this browser.
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="small" onclick="closeModal('resetModal')">Cancel</button>
+        <button type="button" class="danger small" onclick="confirmResetAllData()">Erase Everything</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    /**
-     * =========================================================================
-     * AWBA APPLICATION STATE, STORAGE & REFLECTION ENGINE
-     * All state is stored locally in localStorage under STORAGE_KEY.
-     * No external servers, accounts, or developer access exist.
-     * =========================================================================
-     */
-    const STORAGE_KEY = 'awba_local_vault_v1';
+    const STORAGE_KEY = "awba_state_v1";
 
-    const PRESET_GOALS = [
-      'Deen & Salah',
-      'Vaping / Smoking / Alcohol',
-      'Self-Harm / Overdose Safety',
-      'Zina & Boundaries',
-      'Street / Trapping Habits',
-      'Mental Health & Stress'
-    ];
-
-    const THEMES = [
-      { id: 'obsidian-slate', name: 'Obsidian Slate', swatch: '#38bdf8' },
-      { id: 'midnight-emerald', name: 'Midnight Emerald', swatch: '#34d399' },
-      { id: 'warm-amber', name: 'Warm Amber', swatch: '#fbbf24' },
-      { id: 'deep-cobalt', name: 'Deep Cobalt', swatch: '#818cf8' }
-    ];
-
-    const MODULES_CONFIG = [
-      {
-        id: 'reflectionRoll',
-        domId: 'mod-reflection-roll',
-        title: 'Mood, Urge & Reflection Roll',
-        desc: 'Log mood & urge level and roll a reflection'
-      },
-      {
-        id: 'goals',
-        domId: 'mod-goals',
-        title: 'Focus & Goals',
-        desc: 'View your active goals and priorities'
-      },
-      {
-        id: 'bounceBack',
-        domId: 'mod-bounce-back',
-        title: 'Bounce-Back & Return',
-        desc: 'Track check-ins, returns, and latest mood'
-      },
-      {
-        id: 'grounding',
-        domId: 'mod-grounding',
-        title: 'Quick Grounding Pause',
-        desc: 'Step-by-step calm and urge-riding prompts'
+    const DEFAULT_STATE = {
+      pinHash: null,
+      pinLength: 4,
+      onboarded: false,
+      preferredName: "",
+      reflectionMode: "both",
+      theme: "dark",
+      showCalendar: true,
+      showGratitude: true,
+      mood: "Steady",
+      intensity: 4,
+      triggers: [],
+      checkins: [],
+      helpfulWins: ["Step outside for five minutes", "Drink water and slow down"],
+      customReflections: [],
+      calendarDays: {},
+      slipNotes: {},
+      journalFormat: "notebook",
+      notebookStyle: "ruled",
+      notebookDraft: "",
+      notebookEntries: [],
+      threadMessages: [],
+      salah: {
+        area: "",
+        mosque: "",
+        lat: null,
+        lon: null,
+        method: "3",
+        offsetMin: 0,
+        nudges: false,
+        completed: {},
+        timingsCache: {}
       }
-    ];
+    };
 
-    const MOODS = ['Heavy', 'Anxious', 'Numb', 'Restless', 'Steady'];
+    const PRAYERS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+
+    const REFLECTIONS = {
+      faith: [
+        { text: "So verily, with the hardship, there is relief.", source: "Qur'an 94:6" },
+        { text: "And He is with you wherever you are.", source: "Qur'an 57:4" },
+        { text: "Allah does not burden a soul beyond that it can bear.", source: "Qur'an 2:286" },
+        { text: "Turn back with sincerity; return quietly without despair.", source: "Reflection" }
+      ],
+      grounded: [
+        { text: "An urge is a wave, not a command. You do not have to act on every feeling.", source: "Grounded" },
+        { text: "Steady progress is built on how you return after friction, not on never feeling it.", source: "Grounded" },
+        { text: "Lower the bar to the next small, calm action right in front of you.", source: "Grounded" },
+        { text: "You can feel discomfort without letting it steer your decisions.", source: "Grounded" }
+      ]
+    };
 
     const GROUNDING_STEPS = [
-      {
-        label: 'Step 1 of 4 — Feet on the Floor',
-        text: 'Press both feet firmly into the floor. Notice the weight of your body supported right now—you do not have to solve the whole week in this second.'
-      },
-      {
-        label: 'Step 2 of 4 — Slow Exhale',
-        text: 'Breathe in gently for 4 seconds, and breathe out slowly for 6 seconds. A longer exhale signals your nervous system to stand down.'
-      },
-      {
-        label: 'Step 3 of 4 — Name What Is Around You',
-        text: 'Look around and silently name three ordinary objects in your space. Anchor yourself in the room you are actually sitting in.'
-      },
-      {
-        label: 'Step 4 of 4 — One Small Next Step',
-        text: 'Urges rise like waves and crest if you do not feed them. Choose one safe, low-friction thing to do for the next 10 minutes—water, stepping outside, or resting.'
-      }
+      { title: "1. Feet & Posture", body: "Plant both feet flat on the floor. Unclench your jaw and let your shoulders drop an inch." },
+      { title: "2. Four Slow Breaths", body: "Inhale quietly for four counts, hold gently for two, and exhale slowly for six counts." },
+      { title: "3. Name What Is Present", body: "Silently name three things you can see right now and two things you can touch." },
+      { title: "4. One Small Next Step", body: "Choose one simple action that takes under two minutes—wash your face, step into another room, or close the tab." }
     ];
 
-    /**
-     * Tailored reflection library indexed by mode ('faith' | 'grounded')
-     * and urge band ('low' 0-3, 'mid' 4-6, 'high' 7-10), plus mood nuance.
-     */
-    const REFLECTION_LIBRARY = {
-      faith: {
-        low: [
-          {
-            title: 'Faith & Mercy — Quiet Return',
-            quote: '“Say, O My servants who have transgressed against themselves, do not despair of the mercy of Allah.” (Qur’an 39:53)',
-            prompt: 'Even on a steady or quiet day, returning gently without guilt keeps the door open.'
-          },
-          {
-            title: 'Faith & Mercy — Steady Steps',
-            quote: '“And whoever turns back in repentance and does righteousness—then indeed, they turn to Allah with an accepted return.” (Qur’an 25:71)',
-            prompt: 'Awba is about turning back again and again, not pretending you never stumble.'
-          }
-        ],
-        mid: [
-          {
-            title: 'Faith & Mercy — Ease With Hardship',
-            quote: '“So verily, with hardship comes ease.” (Qur’an 94:5–6)',
-            prompt: 'A rising pull does not mean you have lost everything; pause before acting on tension.'
-          },
-          {
-            title: 'Faith & Mercy — Nearness',
-            quote: '“And He is with you wherever you are.” (Qur’an 57:4)',
-            prompt: 'You do not have to wear a mask or have it all together to turn inward right now.'
-          }
-        ],
-        high: [
-          {
-            title: 'Faith & Mercy — Shelter in the Storm',
-            quote: '“Do not lose hope, nor be sad.” (Qur’an 3:139)',
-            prompt: 'When the urge feels loud, focus only on getting through the next few minutes safely.'
-          },
-          {
-            title: 'Faith & Mercy — A Door Always Open',
-            quote: '“Indeed, Allah loves those who turn back often and loves those who purify themselves.” (Qur’an 2:222)',
-            prompt: 'If you slipped earlier or feel overwhelmed, you can still return right now without shame.'
-          }
-        ]
-      },
-      grounded: {
-        low: [
-          {
-            title: 'Grounded Resilience — Quiet Clarity',
-            quote: 'You do not need a dramatic overhaul today—quiet consistency is enough.',
-            prompt: 'What is one small boundary or supportive habit that fits your energy right now?'
-          },
-          {
-            title: 'Grounded Resilience — Returning to Yourself',
-            quote: 'Coming back to your own values after noise or drift is a skill you build by practicing.',
-            prompt: 'Notice what feels calm or clear in this moment and protect it.'
-          }
-        ],
-        mid: [
-          {
-            title: 'Grounded Resilience — Urges Are Waves',
-            quote: 'An urge is a temporary signal in your body, not a command you are forced to obey.',
-            prompt: 'Give this wave 10 minutes of space—drink water, change rooms, or unclench your jaw.'
-          },
-          {
-            title: 'Grounded Resilience — No-Shame Reset',
-            quote: 'Shame fuels the cycle; honest awareness breaks it.',
-            prompt: 'Treat your current mood with curiosity rather than attacking yourself for feeling it.'
-          }
-        ],
-        high: [
-          {
-            title: 'Grounded Resilience — Ride Out the Peak',
-            quote: 'High intensity feels permanent while you are inside it, yet every spike eventually passes.',
-            prompt: 'Prioritize safety and space right now. Reach out to a safe person or grounding routine if needed.'
-          },
-          {
-            title: 'Grounded Resilience — One Breath at a Time',
-            quote: 'You only have to get through this exact minute safely.',
-            prompt: 'Drop your shoulders, lengthen your exhale, and step away from triggers for a moment.'
-          }
-        ]
-      }
-    };
+    const PRESET_LOCATIONS = [
+      { label: "West Hampstead, London", area: "West Hampstead, London", mosque: "Kilburn & West Hampstead Mosque", lat: 51.5468, lon: -0.1912 },
+      { label: "Kilburn, London", area: "Kilburn, London", mosque: "Kilburn Muslim Centre", lat: 51.5372, lon: -0.1939 },
+      { label: "Camden Town, London", area: "Camden, London", mosque: "Camden Mosque", lat: 51.5392, lon: -0.1426 },
+      { label: "Regent's Park, London", area: "Regent's Park, London", mosque: "London Central Mosque", lat: 51.5308, lon: -0.1536 },
+      { label: "East London Mosque", area: "Whitechapel, London", mosque: "East London Mosque", lat: 51.5174, lon: -0.0646 }
+    ];
 
-    function getDefaultState() {
-      return {
-        pinHash: null, // Stored as simple SHA-256 / deterministic local hash
-        onboardingComplete: false,
-        profile: {
-          displayName: ''
-        },
-        goals: [],
-        reflectionMode: 'both', // 'faith' | 'grounded' | 'both'
-        theme: 'obsidian-slate',
-        modules: {
-          reflectionRoll: true,
-          goals: true,
-          bounceBack: true,
-          grounding: true
-        },
-        stats: {
-          checkInsCount: 0,
-          returnsCount: 0,
-          latestMood: null
-        },
-        entries: [], // { id, type: 'checkin'|'journal'|'return', timestamp, mood, urge, text, reflection }
-        currentMood: 'Steady',
-        currentUrge: 3
-      };
-    }
-
-    let state = getDefaultState();
-    let isUnlocked = false;
-    let activeTab = 'dashboard';
+    let state = loadState();
+    let pinInput = "";
+    let pendingSetupPin = null;
+    let pinSetupStage = "create";
+    let selectedCalDate = getTodayKey();
+    let calViewYear = new Date().getFullYear();
+    let calViewMonth = new Date().getMonth();
     let groundingIndex = 0;
-
-    // PIN screen transient state
-    let pinMode = 'setup-create'; // 'setup-create' | 'setup-confirm' | 'unlock'
-    let pinDraft = '';
-    let pinFirstEntry = '';
-
-    // Onboarding wizard transient state
-    let wizardStep = 1;
-    let wizardDraft = {
-      displayName: '',
-      goals: [],
-      reflectionMode: 'both',
-      modules: {
-        reflectionRoll: true,
-        goals: true,
-        bounceBack: true,
-        grounding: true
-      },
-      theme: 'obsidian-slate'
-    };
-
-    // =========================================================================
-    // STORAGE & SIMPLE CRYPTO HELPER (LOCAL ONLY)
-    // =========================================================================
-    async function hashPin(pinString) {
-      try {
-        const encoder = new TextEncoder();
-        const data = encoder.encode(`awba_local_salt::${pinString}`);
-        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
-      } catch (err) {
-        // Fallback if subtle crypto is unavailable in an unusual context
-        let h = 2166136261;
-        for (let i = 0; i < pinString.length; i++) {
-          h ^= pinString.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
-        return `fb_${(h >>> 0).toString(16)}`;
-      }
-    }
+    let delayTotalSec = 300;
+    let delayRemainingSec = 300;
+    let delayInterval = null;
+    let pendingSlipDateKey = null;
+    let lookupSeq = 0;
+    let searchTimer = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return getDefaultState();
+        if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
-        const def = getDefaultState();
-        return {
-          ...def,
-          ...parsed,
-          profile: { ...def.profile, ...(parsed.profile || {}) },
-          modules: { ...def.modules, ...(parsed.modules || {}) },
-          stats: { ...def.stats, ...(parsed.stats || {}) },
-          goals: Array.isArray(parsed.goals) ? parsed.goals : [],
-          entries: Array.isArray(parsed.entries) ? parsed.entries : []
-        };
-      } catch (err) {
-        console.error('Failed to read local storage:', err);
-        return getDefaultState();
+        return deepMerge(structuredClone(DEFAULT_STATE), parsed);
+      } catch {
+        return structuredClone(DEFAULT_STATE);
       }
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        console.error('Failed to write local storage:', err);
+      } catch (e) {
+        showToast("Could not save to browser storage");
       }
     }
 
-    function applyTheme(themeId) {
-      const valid = THEMES.some((t) => t.id === themeId) ? themeId : 'obsidian-slate';
-      document.body.setAttribute('data-theme', valid);
+    function deepMerge(target, source) {
+      for (const key of Object.keys(source || {})) {
+        if (
+          source[key] &&
+          typeof source[key] === "object" &&
+          !Array.isArray(source[key]) &&
+          target[key] &&
+          typeof target[key] === "object" &&
+          !Array.isArray(target[key])
+        ) {
+          deepMerge(target[key], source[key]);
+        } else if (source[key] !== undefined) {
+          target[key] = source[key];
+        }
+      }
+      return target;
     }
 
-    // =========================================================================
-    // SCREEN ROUTING
-    // =========================================================================
-    function routeScreens() {
-      const pinScreen = document.getElementById('pin-screen');
-      const onboardingScreen = document.getElementById('onboarding-screen');
-      const mainScreen = document.getElementById('main-screen');
+    function getTodayKey(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
 
+    function formatDateKeyHuman(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function hashPin(pin) {
+      let h = 2166136261;
+      for (let i = 0; i < pin.length; i++) {
+        h ^= pin.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return String(h >>> 0);
+    }
+
+    function showToast(msg) {
+      const existing = document.querySelector(".toast");
+      if (existing) existing.remove();
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2400);
+    }
+
+    function syncBodyModalScroll() {
+      const anyOpen = Array.from(document.querySelectorAll(".modal-backdrop")).some(m => !m.classList.contains("hidden"));
+      document.body.classList.toggle("modal-open", anyOpen);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("hidden");
+      syncBodyModalScroll();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+      syncBodyModalScroll();
+    }
+
+    function closeModalOnBackdrop(event, id) {
+      if (event.target && event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme || "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.querySelectorAll("[data-theme]").forEach(btn => {
+        if (btn.classList.contains("theme-swatch-btn")) {
+          btn.classList.toggle("active", btn.getAttribute("data-theme") === state.theme);
+        }
+      });
+    }
+
+    function setTheme(theme) {
+      applyTheme(theme);
+      saveState();
+    }
+
+    function initApp() {
       applyTheme(state.theme);
-
-      pinScreen.classList.add('hidden');
-      onboardingScreen.classList.add('hidden');
-      mainScreen.classList.add('hidden');
+      renderPinKeypad();
 
       if (!state.pinHash) {
-        // First launch: clean minimal PIN setup screen
-        pinMode = 'setup-create';
-        pinDraft = '';
-        pinFirstEntry = '';
-        updatePinScreenUI('Awba', 'Create a 4 to 6 digit PIN', '', false);
-        pinScreen.classList.remove('hidden');
+        pinSetupStage = "create";
+        pendingSetupPin = null;
+        pinInput = "";
+        showPinGate("Create Your PIN", "Choose a 4-digit or 6-digit PIN to lock Awba.");
         return;
       }
 
-      if (!isUnlocked) {
-        // Subsequent launch or locked: clean minimal PIN lock screen
-        pinMode = 'unlock';
-        pinDraft = '';
-        updatePinScreenUI('Awba', 'Enter your PIN', '', false);
-        pinScreen.classList.remove('hidden');
-        return;
-      }
-
-      if (!state.onboardingComplete) {
-        // After creating PIN on first launch: 3-step onboarding flow
-        startOnboardingWizard();
-        onboardingScreen.classList.remove('hidden');
-        return;
-      }
-
-      // Unlocked & onboarded workspace
-      renderWorkspace();
-      mainScreen.classList.remove('hidden');
+      lockApp();
     }
 
-    // =========================================================================
-    // PIN SETUP & LOCK KEYPAD LOGIC
-    // =========================================================================
-    function updatePinScreenUI(title, subtitle, message, showReset) {
-      document.getElementById('pin-title').textContent = title;
-      document.getElementById('pin-subtitle').textContent = subtitle;
-      document.getElementById('pin-message').textContent = message;
+    function showPinGate(title, subtitle) {
+      document.getElementById("pinGateView").classList.remove("hidden");
+      document.getElementById("onboardingView").classList.add("hidden");
+      document.getElementById("mainApp").classList.add("hidden");
 
-      const secondaryBtn = document.getElementById('pin-secondary-action');
-      if (showReset) {
-        secondaryBtn.classList.remove('hidden');
-      } else {
-        secondaryBtn.classList.add('hidden');
-      }
+      document.getElementById("pinTitle").textContent = title;
+      document.getElementById("pinSubtitle").textContent = subtitle;
 
+      const isSetup = !state.pinHash;
+      document.getElementById("forgotPinBtn").classList.toggle("hidden", isSetup);
+
+      updatePinLengthPills();
       renderPinDots();
+      updatePinConfirmNotice();
+    }
+
+    function updatePinLengthPills() {
+      document.querySelectorAll("[data-pin-len]").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-pin-len")) === Number(state.pinLength));
+      });
+    }
+
+    function setPinLengthChoice(len) {
+      state.pinLength = Number(len) === 6 ? 6 : 4;
+      pinInput = "";
+      if (!state.pinHash) {
+        pinSetupStage = "create";
+        pendingSetupPin = null;
+      }
+      saveState();
+      updatePinLengthPills();
+      renderPinDots();
+      updatePinConfirmNotice();
+    }
+
+    function updatePinConfirmNotice() {
+      const notice = document.getElementById("pinConfirmNotice");
+      if (!state.pinHash && pinSetupStage === "confirm") {
+        notice.textContent = `Enter your ${state.pinLength}-digit PIN again to confirm.`;
+        notice.classList.remove("hidden");
+      } else {
+        notice.textContent = "";
+        notice.classList.add("hidden");
+      }
+    }
+
+    function renderPinKeypad() {
+      const keypad = document.getElementById("pinKeypad");
+      const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"];
+      keypad.innerHTML = "";
+      keys.forEach(k => {
+        if (k === "") {
+          const spacer = document.createElement("div");
+          keypad.appendChild(spacer);
+          return;
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "key-btn";
+        btn.textContent = k;
+        btn.onclick = () => {
+          if (k === "⌫") {
+            pinInput = pinInput.slice(0, -1);
+            renderPinDots();
+          } else {
+            pushPinDigit(k);
+          }
+        };
+        keypad.appendChild(btn);
+      });
     }
 
     function renderPinDots() {
-      const dotsContainer = document.getElementById('pin-dots');
-      dotsContainer.innerHTML = '';
-
-      // Show up to 6 indicators; highlight filled digits
-      const maxSlots = Math.max(4, pinDraft.length);
-      const displaySlots = Math.min(6, maxSlots);
-
-      for (let i = 0; i < displaySlots; i++) {
-        const dot = document.createElement('span');
-        const filled = i < pinDraft.length;
-        dot.className = 'w-3.5 h-3.5 rounded-full transition-all duration-150';
-        dot.style.backgroundColor = filled ? 'var(--accent)' : 'transparent';
-        dot.style.border = filled ? '2px solid var(--accent)' : '2px solid var(--text-muted)';
-        dotsContainer.appendChild(dot);
+      const dots = document.getElementById("pinDots");
+      dots.innerHTML = "";
+      for (let i = 0; i < state.pinLength; i++) {
+        const d = document.createElement("span");
+        d.className = "pin-dot" + (i < pinInput.length ? " filled" : "");
+        dots.appendChild(d);
       }
     }
 
-    function triggerPinShake(msg) {
-      const box = document.getElementById('pin-box');
-      document.getElementById('pin-message').textContent = msg;
-      box.classList.remove('shake-anim');
-      void box.offsetWidth;
-      box.classList.add('shake-anim');
+    function clearPinEntry() {
+      pinInput = "";
+      renderPinDots();
     }
 
-    async function handlePinSubmit() {
-      if (pinDraft.length < 4 || pinDraft.length > 6) {
-        triggerPinShake('PIN must be 4 to 6 digits.');
-        return;
+    function resetPinSetupStep() {
+      pinInput = "";
+      if (!state.pinHash) {
+        pinSetupStage = "create";
+        pendingSetupPin = null;
       }
+      renderPinDots();
+      updatePinConfirmNotice();
+    }
 
-      if (pinMode === 'setup-create') {
-        pinFirstEntry = pinDraft;
-        pinDraft = '';
-        pinMode = 'setup-confirm';
-        updatePinScreenUI('Awba', 'Confirm your PIN', 'Enter the same PIN again', true);
-        return;
+    function pushPinDigit(digit) {
+      if (pinInput.length >= state.pinLength) return;
+      pinInput += digit;
+      renderPinDots();
+
+      if (pinInput.length === state.pinLength) {
+        setTimeout(handlePinComplete, 110);
       }
+    }
 
-      if (pinMode === 'setup-confirm') {
-        if (pinDraft !== pinFirstEntry) {
-          pinDraft = '';
-          pinFirstEntry = '';
-          pinMode = 'setup-create';
-          updatePinScreenUI('Awba', 'Create a 4 to 6 digit PIN', 'PINs did not match. Try again.', false);
-          const box = document.getElementById('pin-box');
-          box.classList.remove('shake-anim');
-          void box.offsetWidth;
-          box.classList.add('shake-anim');
+    function handlePinComplete() {
+      const entered = pinInput;
+      pinInput = "";
+      renderPinDots();
+
+      if (!state.pinHash) {
+        if (pinSetupStage === "create") {
+          pendingSetupPin = entered;
+          pinSetupStage = "confirm";
+          updatePinConfirmNotice();
+          showToast(`Confirm your ${state.pinLength}-digit PIN`);
           return;
         }
-
-        state.pinHash = await hashPin(pinDraft);
-        pinDraft = '';
-        pinFirstEntry = '';
-        isUnlocked = true;
-        saveState();
-        routeScreens();
-        return;
-      }
-
-      if (pinMode === 'unlock') {
-        const candidateHash = await hashPin(pinDraft);
-        if (candidateHash === state.pinHash) {
-          pinDraft = '';
-          isUnlocked = true;
-          routeScreens();
-        } else {
-          pinDraft = '';
-          renderPinDots();
-          triggerPinShake('Incorrect PIN.');
-        }
-      }
-    }
-
-    function setupPinKeypadListeners() {
-      document.querySelectorAll('.pin-key').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (pinDraft.length >= 6) return;
-          pinDraft += btn.getAttribute('data-digit');
-          document.getElementById('pin-message').textContent = '';
-          renderPinDots();
-        });
-      });
-
-      document.getElementById('pin-back-btn').addEventListener('click', () => {
-        pinDraft = pinDraft.slice(0, -1);
-        document.getElementById('pin-message').textContent = '';
-        renderPinDots();
-      });
-
-      document.getElementById('pin-submit-btn').addEventListener('click', handlePinSubmit);
-
-      document.getElementById('pin-secondary-action').addEventListener('click', () => {
-        pinDraft = '';
-        pinFirstEntry = '';
-        pinMode = 'setup-create';
-        updatePinScreenUI('Awba', 'Create a 4 to 6 digit PIN', '', false);
-      });
-
-      // Physical keyboard support on PIN screen
-      window.addEventListener('keydown', (e) => {
-        const pinVisible = !document.getElementById('pin-screen').classList.contains('hidden');
-        if (!pinVisible) return;
-
-        if (/^[0-9]$/.test(e.key)) {
-          if (pinDraft.length < 6) {
-            pinDraft += e.key;
-            document.getElementById('pin-message').textContent = '';
-            renderPinDots();
+        if (pinSetupStage === "confirm") {
+          if (entered !== pendingSetupPin) {
+            pinSetupStage = "create";
+            pendingSetupPin = null;
+            updatePinConfirmNotice();
+            showToast("PINs did not match. Start again.");
+            return;
           }
-        } else if (e.key === 'Backspace') {
-          pinDraft = pinDraft.slice(0, -1);
-          renderPinDots();
-        } else if (e.key === 'Enter') {
-          handlePinSubmit();
-        }
-      });
-    }
-
-    // =========================================================================
-    // 3-STEP ONBOARDING WIZARD
-    // =========================================================================
-    function startOnboardingWizard() {
-      wizardStep = 1;
-      wizardDraft = {
-        displayName: state.profile.displayName || '',
-        goals: [...state.goals],
-        reflectionMode: state.reflectionMode || 'both',
-        modules: { ...state.modules },
-        theme: state.theme || 'obsidian-slate'
-      };
-      renderOnboardingStep();
-    }
-
-    function renderOnboardingStep() {
-      const titles = {
-        1: 'About You & Privacy',
-        2: 'Goals & Reflection Mode',
-        3: 'Dashboard Customization'
-      };
-
-      document.getElementById('onboard-step-title').textContent = titles[wizardStep];
-      document.getElementById('onboard-step-num').textContent = String(wizardStep);
-      document.getElementById('onboard-progress-bar').style.width = `${(wizardStep / 3) * 100}%`;
-      document.getElementById('onboard-error').classList.add('hidden');
-
-      document.getElementById('onboard-step-1').classList.toggle('hidden', wizardStep !== 1);
-      document.getElementById('onboard-step-2').classList.toggle('hidden', wizardStep !== 2);
-      document.getElementById('onboard-step-3').classList.toggle('hidden', wizardStep !== 3);
-
-      const prevBtn = document.getElementById('onboard-prev-btn');
-      const nextBtn = document.getElementById('onboard-next-btn');
-
-      prevBtn.classList.toggle('invisible', wizardStep === 1);
-      nextBtn.textContent = wizardStep === 3 ? 'Enter Awba' : 'Continue';
-
-      if (wizardStep === 1) {
-        document.getElementById('onboard-name-input').value = wizardDraft.displayName;
-      } else if (wizardStep === 2) {
-        renderOnboardingGoals();
-        highlightOnboardingMode();
-      } else if (wizardStep === 3) {
-        renderOnboardingModules();
-        renderOnboardingThemes();
-      }
-    }
-
-    function addGoalToList(listArr, rawGoal) {
-      const cleaned = rawGoal.trim().replace(/\s+/g, ' ');
-      if (!cleaned) return;
-      const exists = listArr.some((g) => g.toLowerCase() === cleaned.toLowerCase());
-      if (!exists) {
-        listArr.push(cleaned);
-      }
-    }
-
-    function renderOnboardingGoals() {
-      const presetWrap = document.getElementById('onboard-preset-goals');
-      const selectedWrap = document.getElementById('onboard-selected-goals-list');
-      presetWrap.innerHTML = '';
-      selectedWrap.innerHTML = '';
-
-      PRESET_GOALS.forEach((goal) => {
-        const active = wizardDraft.goals.includes(goal);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = goal;
-        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-medium transition';
-        btn.style.backgroundColor = active ? 'var(--accent)' : 'var(--bg-elevated)';
-        btn.style.color = active ? 'var(--accent-text)' : 'var(--text-primary)';
-        btn.style.border = '1px solid var(--border-subtle)';
-        btn.addEventListener('click', () => {
-          if (active) {
-            wizardDraft.goals = wizardDraft.goals.filter((g) => g !== goal);
-          } else {
-            wizardDraft.goals.push(goal);
-          }
-          renderOnboardingGoals();
-        });
-        presetWrap.appendChild(btn);
-      });
-
-      if (wizardDraft.goals.length > 0) {
-        wizardDraft.goals.forEach((goal) => {
-          const pill = document.createElement('span');
-          pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs awba-accent-pill';
-          pill.innerHTML = `<span>${escapeHtml(goal)}</span>`;
-          const rem = document.createElement('button');
-          rem.type = 'button';
-          rem.textContent = '×';
-          rem.className = 'font-bold hover:opacity-75';
-          rem.addEventListener('click', () => {
-            wizardDraft.goals = wizardDraft.goals.filter((g) => g !== goal);
-            renderOnboardingGoals();
-          });
-          pill.appendChild(rem);
-          selectedWrap.appendChild(pill);
-        });
-      }
-    }
-
-    function highlightOnboardingMode() {
-      document.querySelectorAll('.onboard-mode-btn').forEach((btn) => {
-        const choice = btn.getAttribute('data-mode-choice');
-        const selected = wizardDraft.reflectionMode === choice;
-        btn.style.borderColor = selected ? 'var(--accent)' : 'var(--border-subtle)';
-        btn.style.backgroundColor = selected ? 'var(--accent-soft)' : 'var(--bg-elevated)';
-      });
-    }
-
-    function renderOnboardingModules() {
-      const container = document.getElementById('onboard-modules-list');
-      container.innerHTML = '';
-
-      MODULES_CONFIG.forEach((mod) => {
-        const checked = Boolean(wizardDraft.modules[mod.id]);
-        const card = document.createElement('label');
-        card.className = 'flex items-start justify-between gap-3 p-3.5 rounded-xl awba-elevated cursor-pointer';
-        card.innerHTML = `
-          <div>
-            <div class="text-sm font-medium">${escapeHtml(mod.title)}</div>
-            <div class="text-xs awba-muted">${escapeHtml(mod.desc)}</div>
-          </div>
-          <input type="checkbox" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 accent-current" />
-        `;
-        const checkbox = card.querySelector('input');
-        checkbox.addEventListener('change', () => {
-          wizardDraft.modules[mod.id] = checkbox.checked;
-        });
-        container.appendChild(card);
-      });
-    }
-
-    function renderOnboardingThemes() {
-      const container = document.getElementById('onboard-themes-list');
-      container.innerHTML = '';
-
-      THEMES.forEach((theme) => {
-        const selected = wizardDraft.theme === theme.id;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'p-3 rounded-xl awba-elevated flex flex-col items-start gap-2 text-left transition';
-        btn.style.borderColor = selected ? 'var(--accent)' : 'var(--border-subtle)';
-        btn.innerHTML = `
-          <span class="w-5 h-5 rounded-full" style="background-color: ${theme.swatch};"></span>
-          <span class="text-xs font-semibold">${escapeHtml(theme.name)}</span>
-        `;
-        btn.addEventListener('click', () => {
-          wizardDraft.theme = theme.id;
-          applyTheme(theme.id);
-          renderOnboardingThemes();
-        });
-        container.appendChild(btn);
-      });
-    }
-
-    function setupOnboardingListeners() {
-      document.getElementById('onboard-add-goal-btn').addEventListener('click', () => {
-        const input = document.getElementById('onboard-custom-goal-input');
-        addGoalToList(wizardDraft.goals, input.value);
-        input.value = '';
-        renderOnboardingGoals();
-      });
-
-      document.getElementById('onboard-custom-goal-input').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          document.getElementById('onboard-add-goal-btn').click();
-        }
-      });
-
-      document.querySelectorAll('.onboard-mode-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          wizardDraft.reflectionMode = btn.getAttribute('data-mode-choice');
-          highlightOnboardingMode();
-        });
-      });
-
-      document.getElementById('onboard-prev-btn').addEventListener('click', () => {
-        if (wizardStep === 1) {
-          wizardDraft.displayName = document.getElementById('onboard-name-input').value.trim();
-        }
-        if (wizardStep > 1) {
-          wizardStep -= 1;
-          renderOnboardingStep();
-        }
-      });
-
-      document.getElementById('onboard-next-btn').addEventListener('click', () => {
-        if (wizardStep === 1) {
-          wizardDraft.displayName = document.getElementById('onboard-name-input').value.trim();
-        }
-
-        if (wizardStep < 3) {
-          wizardStep += 1;
-          renderOnboardingStep();
-          return;
-        }
-
-        // Complete onboarding and save
-        state.profile.displayName = wizardDraft.displayName;
-        state.goals = [...wizardDraft.goals];
-        state.reflectionMode = wizardDraft.reflectionMode;
-        state.modules = { ...wizardDraft.modules };
-        state.theme = wizardDraft.theme;
-        state.onboardingComplete = true;
-        saveState();
-        routeScreens();
-      });
-    }
-
-    // =========================================================================
-    // WORKSPACE RENDERING, REFLECTION ROLLS, JOURNAL & SETTINGS
-    // =========================================================================
-    function renderWorkspace() {
-      applyTheme(state.theme);
-      setActiveTab(activeTab);
-
-      // Greeting & Mode Badge
-      const namePart = state.profile.displayName ? `, ${state.profile.displayName}` : '';
-      document.getElementById('greeting-heading').textContent = `Welcome back${namePart}`;
-
-      const modeLabels = {
-        faith: 'Faith / Deen',
-        grounded: 'Grounded / Secular',
-        both: 'Faith + Grounded'
-      };
-      document.getElementById('mode-badge').textContent = modeLabels[state.reflectionMode] || 'Faith + Grounded';
-
-      // Toggle visible dashboard modules
-      MODULES_CONFIG.forEach((mod) => {
-        const el = document.getElementById(mod.domId);
-        if (el) {
-          el.classList.toggle('hidden', !state.modules[mod.id]);
-        }
-      });
-
-      renderMoodSelector();
-      const urgeSlider = document.getElementById('urge-slider');
-      urgeSlider.value = String(state.currentUrge ?? 3);
-      updateUrgeLabel(Number(urgeSlider.value));
-
-      renderDashboardGoals();
-      renderBounceBackStats();
-      renderGroundingStep();
-      renderHistoryList();
-      renderSettingsTab();
-    }
-
-    function setActiveTab(tabName) {
-      activeTab = tabName;
-      document.getElementById('tab-dashboard').classList.toggle('hidden', tabName !== 'dashboard');
-      document.getElementById('tab-journal').classList.toggle('hidden', tabName !== 'journal');
-      document.getElementById('tab-settings').classList.toggle('hidden', tabName !== 'settings');
-
-      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
-        const isCurrent = btn.getAttribute('data-tab') === tabName;
-        btn.style.backgroundColor = isCurrent ? 'var(--accent)' : 'var(--bg-elevated)';
-        btn.style.color = isCurrent ? 'var(--accent-text)' : 'var(--text-primary)';
-        btn.style.fontWeight = isCurrent ? '600' : '500';
-      });
-    }
-
-    function renderMoodSelector() {
-      const container = document.getElementById('mood-options');
-      container.innerHTML = '';
-
-      MOODS.forEach((mood) => {
-        const active = state.currentMood === mood;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = mood;
-        btn.className = 'py-2 px-2.5 rounded-xl text-xs font-medium transition';
-        btn.style.backgroundColor = active ? 'var(--accent)' : 'var(--bg-elevated)';
-        btn.style.color = active ? 'var(--accent-text)' : 'var(--text-primary)';
-        btn.style.border = '1px solid var(--border-subtle)';
-        btn.addEventListener('click', () => {
-          state.currentMood = mood;
+          state.pinHash = hashPin(entered);
+          pinSetupStage = "create";
+          pendingSetupPin = null;
+          updatePinConfirmNotice();
           saveState();
-          renderMoodSelector();
-        });
-        container.appendChild(btn);
-      });
-    }
+          document.getElementById("savedPinDisplay").textContent = entered;
+          openModal("pinSaveModal");
+          return;
+        }
+      }
 
-    function updateUrgeLabel(val) {
-      document.getElementById('urge-value-label').textContent = `${val} / 10`;
-    }
-
-    function getUrgeBand(urge) {
-      if (urge <= 3) return 'low';
-      if (urge <= 6) return 'mid';
-      return 'high';
-    }
-
-    function pickReflection(mood, urge, mode) {
-      const band = getUrgeBand(urge);
-      let pool = [];
-
-      if (mode === 'faith') {
-        pool = [...(REFLECTION_LIBRARY.faith[band] || [])];
-      } else if (mode === 'grounded') {
-        pool = [...(REFLECTION_LIBRARY.grounded[band] || [])];
+      if (hashPin(entered) === state.pinHash) {
+        unlockAfterPin();
       } else {
-        pool = [
-          ...(REFLECTION_LIBRARY.faith[band] || []),
-          ...(REFLECTION_LIBRARY.grounded[band] || [])
-        ];
+        showToast("Incorrect PIN");
       }
-
-      if (pool.length === 0) {
-        return {
-          title: 'Reflection',
-          quote: 'Take a breath and return to what keeps you grounded.',
-          prompt: 'One step at a time.'
-        };
-      }
-
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-      return {
-        ...chosen,
-        context: `Mood: ${mood} · Urge: ${urge}/10`
-      };
     }
 
-    function handleSubmitAndRollReflection() {
-      const mood = state.currentMood || 'Steady';
-      const urge = Number(document.getElementById('urge-slider').value);
-      const note = document.getElementById('checkin-note-input').value.trim();
+    function acknowledgeSavedPin() {
+      closeModal("pinSaveModal");
+      unlockAfterPin();
+    }
 
-      state.currentMood = mood;
-      state.currentUrge = urge;
+    function unlockAfterPin() {
+      document.getElementById("pinGateView").classList.add("hidden");
+      if (!state.onboarded) {
+        document.getElementById("onboardingView").classList.remove("hidden");
+        document.getElementById("mainApp").classList.add("hidden");
+        document.getElementById("onboardName").value = state.preferredName || "";
+        document.getElementById("onboardCalendarToggle").checked = Boolean(state.showCalendar);
+        document.getElementById("onboardGratitudeToggle").checked = Boolean(state.showGratitude);
+        setOnboardMode(state.reflectionMode || "both");
+      } else {
+        document.getElementById("onboardingView").classList.add("hidden");
+        document.getElementById("mainApp").classList.remove("hidden");
+        renderAllMainViews();
+      }
+    }
 
-      const reflection = pickReflection(mood, urge, state.reflectionMode);
+    function lockApp() {
+      pinInput = "";
+      showPinGate("Unlock Awba", `Enter your ${state.pinLength}-digit PIN to continue.`);
+    }
 
-      // Record check-in
-      state.stats.checkInsCount = (state.stats.checkInsCount || 0) + 1;
-      state.stats.latestMood = mood;
+    function setOnboardMode(mode) {
+      state.reflectionMode = mode;
+      document.querySelectorAll("#onboardModePills .choice-pill").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-mode") === mode);
+      });
+    }
 
-      state.entries.unshift({
-        id: `entry_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        type: 'checkin',
-        timestamp: new Date().toISOString(),
-        mood,
-        urge,
-        text: note,
-        reflectionTitle: reflection.title
+    function completeOnboarding() {
+      state.preferredName = (document.getElementById("onboardName").value || "").trim();
+      state.showCalendar = document.getElementById("onboardCalendarToggle").checked;
+      state.showGratitude = document.getElementById("onboardGratitudeToggle").checked;
+      state.onboarded = true;
+      saveState();
+      unlockAfterPin();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".nav-tab").forEach(t => {
+        t.classList.toggle("active", t.getAttribute("data-tab") === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("hidden", p.id !== `tab-${tabName}`);
+      });
+      if (tabName === "salah") {
+        syncSalahInputsFromState();
+        refreshSalahTimings(false);
+      } else if (tabName === "summary") {
+        renderSummary();
+      } else if (tabName === "settings") {
+        syncSettingsInputs();
+      } else if (tabName === "journal") {
+        renderJournal();
+      } else if (tabName === "home") {
+        renderHome();
+      }
+    }
+
+    function renderAllMainViews() {
+      const namePart = state.preferredName ? `${state.preferredName}` : "Welcome";
+      document.getElementById("greetingText").textContent = namePart;
+      renderHome();
+      renderJournal();
+      renderSummary();
+      syncSettingsInputs();
+      syncSalahInputsFromState();
+      refreshSalahTimings(false);
+    }
+
+    function renderHome() {
+      document.getElementById("todayDateLabel").textContent = formatDateKeyHuman(getTodayKey());
+      document.getElementById("intensityRange").value = state.intensity;
+      document.getElementById("intensityValue").textContent = state.intensity;
+
+      document.querySelectorAll("#moodPills .choice-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-mood") === state.mood);
       });
 
-      document.getElementById('checkin-note-input').value = '';
-      saveState();
+      document.querySelectorAll("#triggerPills .choice-pill").forEach(btn => {
+        const tag = btn.getAttribute("data-trigger");
+        btn.classList.toggle("active", state.triggers.includes(tag));
+      });
 
-      document.getElementById('reflection-category-tag').textContent = reflection.title;
-      document.getElementById('reflection-context-tag').textContent = reflection.context;
-      document.getElementById('reflection-quote-text').textContent = reflection.quote;
-      document.getElementById('reflection-prompt-text').textContent = reflection.prompt;
-      document.getElementById('roll-status-msg').textContent = 'Check-in saved locally.';
+      rollReflection();
+      renderHelpfulWins();
 
-      renderBounceBackStats();
-      renderHistoryList();
+      const calCard = document.getElementById("homeCalendarCard");
+      calCard.classList.toggle("hidden", !state.showCalendar);
+      if (state.showCalendar) {
+        renderCalendar();
+      }
     }
 
-    function renderDashboardGoals() {
-      const wrap = document.getElementById('dashboard-goals-list');
-      wrap.innerHTML = '';
+    function selectMood(mood) {
+      state.mood = mood;
+      saveState();
+      document.querySelectorAll("#moodPills .choice-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-mood") === mood);
+      });
+      maybeTriggerHighPressureSupport();
+    }
 
-      if (!state.goals || state.goals.length === 0) {
-        wrap.innerHTML = '<p class="text-xs awba-muted">No goals added yet. Tap "Edit goals" to add focus areas.</p>';
+    function onIntensityInput(val) {
+      state.intensity = Number(val);
+      document.getElementById("intensityValue").textContent = state.intensity;
+      saveState();
+      maybeTriggerHighPressureSupport();
+    }
+
+    function maybeTriggerHighPressureSupport() {
+      if (state.intensity < 8) return;
+      if (state.mood === "Steady") {
+        showToast("Alhamdulillah.");
         return;
       }
+      const supportMap = {
+        Heavy: {
+          title: "Carrying Something Heavy",
+          subtitle: `Level ${state.intensity}/10 · Heavy`,
+          msg: "You do not have to solve everything tonight. Stay right here, take one slow breath, and handle only what is in front of you."
+        },
+        Anxious: {
+          title: "Steady Through Anxiety",
+          subtitle: `Level ${state.intensity}/10 · Anxious`,
+          msg: "Racing thoughts feel urgent, but they pass when you slow your breathing and anchor to the room around you."
+        },
+        Numb: {
+          title: "Quietly Present",
+          subtitle: `Level ${state.intensity}/10 · Numb`,
+          msg: "Feeling disconnected is a signal to be gentle with yourself, not to force a big reaction. One small physical cue is enough."
+        },
+        Restless: {
+          title: "Channel the Restlessness",
+          subtitle: `Level ${state.intensity}/10 · Restless`,
+          msg: "When energy feels edgy or unsettled, give it a brief pause or a simple physical reset before acting."
+        }
+      };
 
-      state.goals.forEach((goal) => {
-        const pill = document.createElement('span');
-        pill.className = 'px-3 py-1.5 rounded-xl text-xs font-medium awba-accent-pill';
-        pill.textContent = goal;
+      const item = supportMap[state.mood];
+      if (!item) return;
+
+      document.getElementById("supportModalTitle").textContent = item.title;
+      document.getElementById("supportModalSubtitle").textContent = item.subtitle;
+      document.getElementById("supportModalMessage").textContent = item.msg;
+
+      const winsBox = document.getElementById("supportModalWins");
+      if (state.helpfulWins && state.helpfulWins.length > 0) {
+        winsBox.classList.remove("hidden");
+        winsBox.innerHTML = `<div class="small-note" style="margin-bottom:4px;">WHAT HELPED LAST TIME</div><div>${state.helpfulWins.slice(0, 3).map(escapeHtml).join(" · ")}</div>`;
+      } else {
+        winsBox.classList.add("hidden");
+      }
+
+      openModal("supportModal");
+    }
+
+    function toggleTrigger(tag) {
+      const idx = state.triggers.indexOf(tag);
+      if (idx >= 0) state.triggers.splice(idx, 1);
+      else state.triggers.push(tag);
+      saveState();
+      document.querySelectorAll("#triggerPills .choice-pill").forEach(btn => {
+        if (btn.getAttribute("data-trigger") === tag) {
+          btn.classList.toggle("active", state.triggers.includes(tag));
+        }
+      });
+    }
+
+    function saveCheckIn() {
+      const note = (document.getElementById("checkinNote").value || "").trim();
+      state.checkins.unshift({
+        id: Date.now(),
+        dateKey: getTodayKey(),
+        timestamp: new Date().toISOString(),
+        mood: state.mood,
+        intensity: Number(state.intensity),
+        triggers: [...state.triggers],
+        note
+      });
+      if (state.checkins.length > 300) state.checkins.length = 300;
+      document.getElementById("checkinNote").value = "";
+      saveState();
+      showToast("Check-in saved");
+      renderSummary();
+      maybeTriggerHighPressureSupport();
+    }
+
+    function getActiveReflectionPool() {
+      const custom = (state.customReflections || []).map(c => ({
+        text: c.text,
+        source: c.source || "Custom"
+      }));
+      if (state.reflectionMode === "faith") return [...REFLECTIONS.faith, ...custom];
+      if (state.reflectionMode === "grounded") return [...REFLECTIONS.grounded, ...custom];
+      return [...REFLECTIONS.faith, ...REFLECTIONS.grounded, ...custom];
+    }
+
+    function rollReflection() {
+      const pool = getActiveReflectionPool();
+      const pick = pool[Math.floor(Math.random() * pool.length)] || REFLECTIONS.grounded[0];
+      document.getElementById("reflectionText").textContent = pick.text;
+      document.getElementById("reflectionSource").textContent = pick.source;
+      const subMap = {
+        both: "Faith & Grounded rotation",
+        faith: "Faith rotation",
+        grounded: "Grounded rotation"
+      };
+      document.getElementById("reflectionModeSubtitle").textContent = subMap[state.reflectionMode] || "Rotation";
+    }
+
+    function addHelpfulWin() {
+      const inp = document.getElementById("newWinInput");
+      const val = (inp.value || "").trim();
+      if (!val) return;
+      state.helpfulWins.unshift(val);
+      inp.value = "";
+      saveState();
+      renderHelpfulWins();
+    }
+
+    function removeHelpfulWin(index) {
+      state.helpfulWins.splice(index, 1);
+      saveState();
+      renderHelpfulWins();
+    }
+
+    function renderHelpfulWins() {
+      const wrap = document.getElementById("helpfulWinsList");
+      wrap.innerHTML = "";
+      if (!state.helpfulWins || state.helpfulWins.length === 0) {
+        wrap.innerHTML = `<span class="small-note">No saved anchors yet.</span>`;
+        return;
+      }
+      state.helpfulWins.forEach((w, idx) => {
+        const pill = document.createElement("span");
+        pill.className = "choice-pill";
+        pill.style.display = "inline-flex";
+        pill.style.alignItems = "center";
+        pill.style.gap = "8px";
+        pill.innerHTML = `${escapeHtml(w)} <button type="button" class="ghost small" style="padding:0 4px; border:0;" onclick="removeHelpfulWin(${idx})">×</button>`;
         wrap.appendChild(pill);
       });
     }
 
-    function renderBounceBackStats() {
-      document.getElementById('stat-checkins-count').textContent = String(state.stats.checkInsCount || 0);
-      document.getElementById('stat-returns-count').textContent = String(state.stats.returnsCount || 0);
-      document.getElementById('stat-latest-mood').textContent = state.stats.latestMood || '—';
+    // CALENDAR & STREAK LOGIC (Urge days do NOT break active clean run)
+    function computeCalendarStats() {
+      const daysMap = state.calendarDays || {};
+      const sortedDates = Object.keys(daysMap).sort();
+
+      let cleanOrUrgeCount = 0;
+      let slipCount = 0;
+      let bounceBacks = 0;
+      let hadSlipSinceLastClean = false;
+
+      for (const dk of sortedDates) {
+        const st = daysMap[dk];
+        if (st === "clean" || st === "urge") {
+          cleanOrUrgeCount++;
+          if (hadSlipSinceLastClean) {
+            bounceBacks++;
+            hadSlipSinceLastClean = false;
+          }
+        } else if (st === "slip") {
+          slipCount++;
+          hadSlipSinceLastClean = true;
+        }
+      }
+
+      let currentRun = 0;
+      for (let i = 0; i < 3650; i++) {
+        const dk = getTodayKey(-i);
+        const st = daysMap[dk];
+        if (st === "slip") {
+          break;
+        }
+        if (st === "clean" || st === "urge") {
+          currentRun++;
+        } else if (i > 0) {
+          break;
+        }
+      }
+
+      let bestRun = 0;
+      let running = 0;
+      let prevDate = null;
+      for (const dk of sortedDates) {
+        const st = daysMap[dk];
+        if (st === "clean" || st === "urge") {
+          if (prevDate && dayDiff(prevDate, dk) === 1) {
+            running++;
+          } else {
+            running = 1;
+          }
+          if (running > bestRun) bestRun = running;
+          prevDate = dk;
+        } else {
+          running = 0;
+          prevDate = null;
+        }
+      }
+
+      return { currentRun, bestRun, bounceBacks, cleanOrgeCount: cleanOrgeCount, slipCount };
     }
 
-    function renderGroundingStep() {
-      const step = GROUNDING_STEPS[groundingIndex % GROUNDING_STEPS.length];
-      document.getElementById('grounding-step-label').textContent = step.label;
-      document.getElementById('grounding-step-text').textContent = step.text;
+    function dayDiff(aKey, bKey) {
+      const [ay, am, ad] = aKey.split("-").map(Number);
+      const [by, bm, bd] = bKey.split("-").map(Number);
+      const da = Date.UTC(ay, am - 1, ad);
+      const db = Date.UTC(by, bm - 1, bd);
+      return Math.round((db - da) / 86400000);
     }
 
-    function renderHistoryList() {
-      const list = document.getElementById('history-list');
-      const countLabel = document.getElementById('history-count-label');
-      list.innerHTML = '';
+    function shiftCalendarMonth(delta) {
+      calViewMonth += delta;
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear--;
+      } else if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear++;
+      }
+      renderCalendar();
+    }
 
-      const entries = state.entries || [];
-      countLabel.textContent = `${entries.length} ${entries.length === 1 ? 'item' : 'items'}`;
+    function selectCalendarDate(dk) {
+      selectedCalDate = dk;
+      renderCalendar();
+    }
 
-      if (entries.length === 0) {
-        list.innerHTML = '<p class="text-xs awba-muted">No entries or check-ins recorded yet.</p>';
+    function setDayStatus(dk, status) {
+      if (!dk) return;
+      if (status === "none") {
+        delete state.calendarDays[dk];
+      } else {
+        state.calendarDays[dk] = status;
+      }
+      saveState();
+      renderCalendar();
+      renderSummary();
+
+      if (status === "slip") {
+        pendingSlipDateKey = dk;
+        const existing = state.slipNotes[dk] || {};
+        document.getElementById("slipTriggerNote").value = existing.trigger || "";
+        document.getElementById("slipNextStepNote").value = existing.nextStep || "";
+        openModal("slipFollowupModal");
+      }
+    }
+
+    function saveSlipFollowup() {
+      if (!pendingSlipDateKey) return;
+      state.slipNotes[pendingSlipDateKey] = {
+        trigger: (document.getElementById("slipTriggerNote").value || "").trim(),
+        nextStep: (document.getElementById("slipNextStepNote").value || "").trim()
+      };
+      saveState();
+      closeModal("slipFollowupModal");
+      showToast("Saved reset note");
+      renderSummary();
+    }
+
+    function renderCalendar() {
+      const stats = computeCalendarStats();
+      document.getElementById("statCurrentRun").textContent = `${stats.currentRun}d`;
+      document.getElementById("statBestRun").textContent = `${stats.bestRun}d`;
+      document.getElementById("statBounceBacks").textContent = String(stats.bounceBacks);
+      document.getElementById("statCleanDays").textContent = String(stats.cleanOrgeCount);
+      document.getElementById("streakBadge").textContent = `Clean run: ${stats.currentRun}d`;
+      document.getElementById("selectedCalDateLabel").textContent = formatDateKeyHuman(selectedCalDate);
+
+      const monthDate = new Date(calViewYear, calViewMonth, 1);
+      document.getElementById("calendarMonthLabel").textContent = monthDate.toLocaleDateString(undefined, {
+        month: "long",
+        year: "numeric"
+      });
+
+      const grid = document.getElementById("calendarGrid");
+      grid.innerHTML = "";
+      const todayKey = getTodayKey();
+      const firstWeekday = monthDate.getDay();
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+
+      for (let i = 0; i < firstWeekday; i++) {
+        const blank = document.createElement("div");
+        grid.appendChild(blank);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dk = `${calViewYear}-${String(calViewMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const st = state.calendarDays[dk] || "";
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "cal-day" +
+          (dk === todayKey ? " today" : "") +
+          (st ? ` status-${st}` : "");
+        if (dk === selectedCalDate) {
+          cell.style.borderColor = "var(--accent)";
+          cell.style.borderWidth = "2px";
+        }
+        const label = st === "clean" ? "Clean" : st === "urge" ? "Urge" : st === "slip" ? "Slip" : "·";
+        cell.innerHTML = `<span style="font-weight:600;">${day}</span><span class="small-note">${label}</span>`;
+        cell.onclick = () => selectCalendarDate(dk);
+        grid.appendChild(cell);
+      }
+    }
+
+    // SALAH, GEOLOCATION, MOSQUE AUTO-RECOMMENDATIONS & TIMINGS
+    function syncSalahInputsFromState() {
+      document.getElementById("salahAreaInput").value = state.salah.area || "";
+      document.getElementById("salahMosqueInput").value = state.salah.mosque || "";
+      document.getElementById("salahMethodSelect").value = state.salah.method || "3";
+      document.getElementById("salahOffsetInput").value = Number(state.salah.offsetMin || 0);
+      document.getElementById("salahNudgeToggle").checked = Boolean(state.salah.nudges);
+      renderSalahChecklist();
+      updateSalahSummaryText();
+    }
+
+    function updateSalahSummaryText() {
+      const parts = [];
+      if (state.salah.mosque) parts.push(state.salah.mosque);
+      if (state.salah.area) parts.push(state.salah.area);
+      document.getElementById("salahLocationSummary").textContent =
+        parts.length > 0 ? parts.join(" · ") : "Set an area or mosque to load prayer times.";
+    }
+
+    function onSalahConfigChanged() {
+      state.salah.method = document.getElementById("salahMethodSelect").value;
+      state.salah.offsetMin = Number(document.getElementById("salahOffsetInput").value || 0);
+      saveState();
+      refreshSalahTimings(true);
+    }
+
+    function toggleSalahNudges(enabled) {
+      state.salah.nudges = Boolean(enabled);
+      saveState();
+      if (enabled && "Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+      showToast(enabled ? "Subtle reminders enabled" : "Reminders off");
+    }
+
+    function onSalahSearchInput() {
+      state.salah.area = document.getElementById("salahAreaInput").value.trim();
+      state.salah.mosque = document.getElementById("salahMosqueInput").value.trim();
+      saveState();
+      updateSalahSummaryText();
+
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        findMosquesAndAreas();
+      }, 320);
+    }
+
+    async function useCurrentLocationForSalah() {
+      const seq = ++lookupSeq;
+      const statusEl = document.getElementById("salahLookupStatus");
+      if (!navigator.geolocation) {
+        statusEl.textContent = "Geolocation unavailable; enter area or mosque manually.";
         return;
       }
 
-      entries.slice(0, 40).forEach((entry) => {
-        const item = document.createElement('div');
-        item.className = 'p-4 rounded-2xl awba-elevated space-y-1.5';
+      statusEl.textContent = "Requesting location...";
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          if (seq !== lookupSeq) return;
+          const lat = Number(pos.coords.latitude.toFixed(4));
+          const lon = Number(pos.coords.longitude.toFixed(4));
+          state.salah.lat = lat;
+          state.salah.lon = lon;
 
-        const dateStr = formatTimestamp(entry.timestamp);
-        let badgeText = 'Note';
-        if (entry.type === 'checkin') {
-          badgeText = `Check-In · ${entry.mood} · Urge ${entry.urge}/10`;
-        } else if (entry.type === 'return') {
-          badgeText = 'Return Logged';
-        } else if (entry.type === 'journal') {
-          badgeText = 'Journal Entry';
-        }
-
-        const bodyText = entry.text
-          ? escapeHtml(entry.text)
-          : (entry.type === 'return'
-              ? 'Returned without shame.'
-              : '<span class="awba-muted italic">No extra note written.</span>');
-
-        item.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold" style="color: var(--accent);">${escapeHtml(badgeText)}</span>
-            <span class="text-[11px] awba-muted">${escapeHtml(dateStr)}</span>
-          </div>
-          <p class="text-sm leading-relaxed">${bodyText}</p>
-        `;
-        list.appendChild(item);
-      });
-    }
-
-    function renderSettingsTab() {
-      document.getElementById('settings-name-input').value = state.profile.displayName || '';
-
-      // Reflection mode buttons
-      document.querySelectorAll('.settings-mode-btn').forEach((btn) => {
-        const m = btn.getAttribute('data-settings-mode');
-        const active = state.reflectionMode === m;
-        btn.style.borderColor = active ? 'var(--accent)' : 'var(--border-subtle)';
-        btn.style.backgroundColor = active ? 'var(--accent-soft)' : 'var(--bg-elevated)';
-      });
-
-      // Preset & active goals
-      const presetWrap = document.getElementById('settings-preset-goals');
-      const activeWrap = document.getElementById('settings-active-goals');
-      presetWrap.innerHTML = '';
-      activeWrap.innerHTML = '';
-
-      PRESET_GOALS.forEach((goal) => {
-        const active = state.goals.includes(goal);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = goal;
-        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-medium transition';
-        btn.style.backgroundColor = active ? 'var(--accent)' : 'var(--bg-elevated)';
-        btn.style.color = active ? 'var(--accent-text)' : 'var(--text-primary)';
-        btn.style.border = '1px solid var(--border-subtle)';
-        btn.addEventListener('click', () => {
-          if (active) {
-            state.goals = state.goals.filter((g) => g !== goal);
-          } else {
-            state.goals.push(goal);
+          try {
+            const areaName = await reverseGeocode(lat, lon);
+            if (seq !== lookupSeq) return;
+            if (areaName && !state.salah.area) {
+              state.salah.area = areaName;
+              document.getElementById("salahAreaInput").value = areaName;
+            }
+          } catch {
+            // Keep coordinates even if reverse geocode fails
           }
-          saveState();
-          renderDashboardGoals();
-          renderSettingsTab();
-        });
-        presetWrap.appendChild(btn);
-      });
 
-      state.goals.forEach((goal) => {
-        const pill = document.createElement('span');
-        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs awba-accent-pill';
-        pill.innerHTML = `<span>${escapeHtml(goal)}</span>`;
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.textContent = '×';
-        del.className = 'font-bold hover:opacity-75';
-        del.addEventListener('click', () => {
-          state.goals = state.goals.filter((g) => g !== goal);
           saveState();
-          renderDashboardGoals();
-          renderSettingsTab();
-        });
-        pill.appendChild(del);
-        activeWrap.appendChild(pill);
-      });
-
-      // Module toggles
-      const modsWrap = document.getElementById('settings-modules-list');
-      modsWrap.innerHTML = '';
-      MODULES_CONFIG.forEach((mod) => {
-        const checked = Boolean(state.modules[mod.id]);
-        const row = document.createElement('label');
-        row.className = 'flex items-center justify-between gap-3 p-3 rounded-xl awba-elevated cursor-pointer';
-        row.innerHTML = `
-          <div>
-            <div class="text-sm font-medium">${escapeHtml(mod.title)}</div>
-            <div class="text-xs awba-muted">${escapeHtml(mod.desc)}</div>
-          </div>
-          <input type="checkbox" ${checked ? 'checked' : ''} class="h-4 w-4 accent-current" />
-        `;
-        row.querySelector('input').addEventListener('change', (e) => {
-          state.modules[mod.id] = e.target.checked;
-          saveState();
-          renderWorkspace();
-        });
-        modsWrap.appendChild(row);
-      });
-
-      // Theme buttons
-      const themesWrap = document.getElementById('settings-themes-list');
-      themesWrap.innerHTML = '';
-      THEMES.forEach((theme) => {
-        const selected = state.theme === theme.id;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'p-3 rounded-xl awba-elevated flex flex-col items-start gap-2 text-left transition';
-        btn.style.borderColor = selected ? 'var(--accent)' : 'var(--border-subtle)';
-        btn.innerHTML = `
-          <span class="w-5 h-5 rounded-full" style="background-color: ${theme.swatch};"></span>
-          <span class="text-xs font-semibold">${escapeHtml(theme.name)}</span>
-        `;
-        btn.addEventListener('click', () => {
-          state.theme = theme.id;
-          applyTheme(theme.id);
-          saveState();
-          renderSettingsTab();
-        });
-        themesWrap.appendChild(btn);
-      });
+          updateSalahSummaryText();
+          statusEl.textContent = `Location set (${lat}, ${lon})`;
+          await refreshSalahTimings(true);
+          await findMosquesAndAreas();
+        },
+        (err) => {
+          if (seq !== lookupSeq) return;
+          const msg = err && err.code === 1
+            ? "Location permission denied; type an area or mosque."
+            : "Could not read location; type an area or mosque.";
+          statusEl.textContent = msg;
+        },
+        { enableHighAccuracy: false, timeout: 9000, maximumAge: 300000 }
+      );
     }
 
-    function setupWorkspaceListeners() {
-      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          setActiveTab(btn.getAttribute('data-tab'));
-        });
-      });
-
-      document.getElementById('lock-now-btn').addEventListener('click', () => {
-        isUnlocked = false;
-        activeTab = 'dashboard';
-        routeScreens();
-      });
-
-      document.getElementById('urge-slider').addEventListener('input', (e) => {
-        const val = Number(e.target.value);
-        state.currentUrge = val;
-        updateUrgeLabel(val);
-        saveState();
-      });
-
-      document.getElementById('roll-reflection-btn').addEventListener('click', handleSubmitAndRollReflection);
-
-      document.getElementById('jump-goals-settings-btn').addEventListener('click', () => {
-        setActiveTab('settings');
-        document.getElementById('settings-goals-section').scrollIntoView({ behavior: 'smooth' });
-      });
-
-      document.getElementById('log-return-btn').addEventListener('click', () => {
-        state.stats.returnsCount = (state.stats.returnsCount || 0) + 1;
-        state.entries.unshift({
-          id: `ret_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          type: 'return',
-          timestamp: new Date().toISOString(),
-          text: ''
-        });
-        saveState();
-        renderBounceBackStats();
-        renderHistoryList();
-      });
-
-      document.getElementById('next-grounding-step-btn').addEventListener('click', () => {
-        groundingIndex = (groundingIndex + 1) % GROUNDING_STEPS.length;
-        renderGroundingStep();
-      });
-
-      // Journal save
-      document.getElementById('save-journal-btn').addEventListener('click', () => {
-        const ta = document.getElementById('journal-textarea');
-        const text = ta.value.trim();
-        const status = document.getElementById('journal-status');
-        if (!text) {
-          status.textContent = 'Write a few words before saving.';
-          return;
-        }
-        state.entries.unshift({
-          id: `jrn_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          type: 'journal',
-          timestamp: new Date().toISOString(),
-          text
-        });
-        ta.value = '';
-        saveState();
-        status.textContent = 'Saved locally on this device.';
-        renderHistoryList();
-      });
-
-      // Settings actions
-      document.getElementById('settings-save-name-btn').addEventListener('click', () => {
-        state.profile.displayName = document.getElementById('settings-name-input').value.trim();
-        saveState();
-        renderWorkspace();
-      });
-
-      document.querySelectorAll('.settings-mode-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.reflectionMode = btn.getAttribute('data-settings-mode');
-          saveState();
-          renderWorkspace();
-        });
-      });
-
-      document.getElementById('settings-add-goal-btn').addEventListener('click', () => {
-        const input = document.getElementById('settings-custom-goal-input');
-        addGoalToList(state.goals, input.value);
-        input.value = '';
-        saveState();
-        renderDashboardGoals();
-        renderSettingsTab();
-      });
-
-      document.getElementById('reopen-wizard-btn').addEventListener('click', () => {
-        state.onboardingComplete = false;
-        saveState();
-        routeScreens();
-      });
-
-      document.getElementById('change-pin-btn').addEventListener('click', async () => {
-        const p1 = document.getElementById('change-pin-new').value.trim();
-        const p2 = document.getElementById('change-pin-confirm').value.trim();
-        const status = document.getElementById('change-pin-status');
-
-        if (!/^[0-9]{4,6}$/.test(p1)) {
-          status.textContent = 'Enter 4 to 6 digits only.';
-          return;
-        }
-        if (p1 !== p2) {
-          status.textContent = 'PINs do not match.';
-          return;
-        }
-
-        state.pinHash = await hashPin(p1);
-        document.getElementById('change-pin-new').value = '';
-        document.getElementById('change-pin-confirm').value = '';
-        saveState();
-        status.textContent = 'PIN updated locally.';
-      });
-
-      // Two-step wipe confirmation without browser confirm()
-      let wipeArmed = false;
-      const wipeBtn = document.getElementById('wipe-data-btn');
-      const confirmWipeBtn = document.getElementById('confirm-wipe-btn');
-      const wipeStatus = document.getElementById('wipe-status-msg');
-
-      wipeBtn.addEventListener('click', () => {
-        wipeArmed = true;
-        confirmWipeBtn.classList.remove('hidden');
-        wipeStatus.textContent = 'This cannot be undone.';
-      });
-
-      confirmWipeBtn.addEventListener('click', () => {
-        if (!wipeArmed) return;
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (err) {
-          console.error('Error clearing local storage:', err);
-        }
-        state = getDefaultState();
-        isUnlocked = false;
-        activeTab = 'dashboard';
-        wipeArmed = false;
-        confirmWipeBtn.classList.add('hidden');
-        wipeStatus.textContent = '';
-        routeScreens();
-      });
-    }
-
-    // =========================================================================
-    // UTILITIES & INITIALIZATION
-    // =========================================================================
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function formatTimestamp(isoStr) {
+    async function reverseGeocode(lat, lon) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 5000);
       try {
-        const d = new Date(isoStr);
-        return d.toLocaleString(undefined, {
-          month: 'short',
-          day: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit'
-        });
-      } catch (err) {
-        return '';
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`,
+          { signal: ctrl.signal }
+        );
+        if (!res.ok) return "";
+        const data = await res.json();
+        const addr = data.address || {};
+        return addr.suburb || addr.neighbourhood || addr.city_district || addr.city || addr.town || "";
+      } finally {
+        clearTimeout(t);
       }
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      state = loadState();
-      setupPinKeypadListeners();
-      setupOnboardingListeners();
-      setupWorkspaceListeners();
-      routeScreens();
-    });
+    async function findMosquesAndAreas() {
+      const seq = ++lookupSeq;
+      const query = `${state.salah.mosque || ""} ${state.salah.area || ""}`.trim();
+      const box = document.getElementById("mosqueSuggestionsBox");
+      const statusEl = document.getElementById("salahLookupStatus");
+
+      const qLower = query.toLowerCase();
+      const localMatches = PRESET_LOCATIONS.filter(item =>
+        !qLower ||
+        item.label.toLowerCase().includes(qLower) ||
+        item.mosque.toLowerCase().includes(qLower) ||
+        item.area.toLowerCase().includes(qLower)
+      );
+
+      let remoteMatches = [];
+      if (query.length >= 2) {
+        statusEl.textContent = "Searching areas & mosques...";
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 5500);
+        try {
+          const searchTerm = encodeURIComponent(query.includes("mosque") || query.includes("masjid") ? query : `${query} mosque`);
+          const resp = await fetch(
+            `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=${searchTerm}`,
+            { signal: ctrl.signal }
+          );
+          if (resp.ok) {
+            const rows = await resp.json();
+            remoteMatches = (rows || []).map(r => {
+              const parts = (r.display_name || "").split(",").map(s => s.trim());
+              const title = parts[0] || "Mosque / Location";
+              const region = parts.slice(1, 3).join(", ");
+              return {
+                label: `${title}${region ? ` — ${region}` : ""}`,
+                area: region || state.salah.area || title,
+                mosque: title,
+                lat: parseFloat(r.lat),
+                lon: parseFloat(r.lon)
+              };
+            });
+          }
+        } catch {
+          // Fall back cleanly to local presets
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      if (seq !== lookupSeq) return;
+
+      const combined = [...remoteMatches, ...localMatches].slice(0, 6);
+      if (combined.length === 0) {
+        box.classList.add("hidden");
+        statusEl.textContent = "No matches found; timings still use area or local schedule.";
+        return;
+      }
+
+      statusEl.textContent = `${combined.length} suggestion(s) ready`;
+      box.innerHTML = "";
+      box.classList.remove("hidden");
+
+      combined.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "suggestion-btn";
+        btn.innerHTML = `<span>${escapeHtml(item.label)}</span><span class="small-note">Use</span>`;
+        btn.onclick = () => applyRecommendation(item);
+        box.appendChild(btn);
+      });
+    }
+
+    function applyRecommendation(item) {
+      state.salah.area = item.area || state.salah.area;
+      state.salah.mosque = item.mosque || state.salah.mosque;
+      if (typeof item.lat === "number" && !Number.isNaN(item.lat)) state.salah.lat = item.lat;
+      if (typeof item.lon === "number" && !Number.isNaN(item.lon)) state.salah.lon = item.lon;
+      saveState();
+      syncSalahInputsFromState();
+      document.getElementById("mosqueSuggestionsBox").classList.add("hidden");
+      refreshSalahTimings(true);
+      showToast("Selected mosque & area");
+    }
+
+    function getAlAdhanDateString() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      return `${dd}-${mm}-${yyyy}`;
+    }
+
+    function applyOffsetToTimeStr(hhmm, offsetMin) {
+      if (!hhmm || !/^\d{1,2}:\d{2}$/.test(hhmm)) return hhmm || "--:--";
+      const [h, m] = hhmm.split(":").map(Number);
+      let total = h * 60 + m + Number(offsetMin || 0);
+      total = ((total % 1440) + 1440) % 1440;
+      const nh = String(Math.floor(total / 60)).padStart(2, "0");
+      const nm = String(total % 60).padStart(2, "0");
+      return `${nh}:${nm}`;
+    }
+
+    function computeFallbackTimings(offsetMin) {
+      const base = {
+        Fajr: "05:35",
+        Dhuhr: "12:15",
+        Asr: "14:35",
+        Maghrib: "16:05",
+        Isha: "18:00"
+      };
+      const out = {};
+      for (const p of PRAYERS) {
+        out[p] = applyOffsetToTimeStr(base[p], offsetMin);
+      }
+      return out;
+    }
+
+    async function refreshSalahTimings(forceNetwork) {
+      const seq = ++lookupSeq;
+      const dateStr = getAlAdhanDateString();
+      const method = state.salah.method || "3";
+      const offsetMin = Number(state.salah.offsetMin || 0);
+      const area = (state.salah.area || "").trim();
+      const cacheKey = `${dateStr}|${method}|${area}|${state.salah.lat || ""}|${state.salah.lon || ""}`;
+      const statusEl = document.getElementById("salahLookupStatus");
+
+      if (!forceNetwork && state.salah.timingsCache && state.salah.timingsCache[cacheKey]) {
+        const cached = state.salah.timingsCache[cacheKey];
+        applyTimingsToUI(cached, offsetMin);
+        statusEl.textContent = "Showing cached timings for today";
+        return;
+      }
+
+      let url = "";
+      if (typeof state.salah.lat === "number" && typeof state.salah.lon === "number") {
+        url = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${encodeURIComponent(state.salah.lat)}&longitude=${encodeURIComponent(state.salah.lon)}&method=${encodeURIComponent(method)}`;
+      } else if (area) {
+        url = `https://api.aladhan.com/v1/timingsByCity/${dateStr}?city=${encodeURIComponent(area)}&method=${encodeURIComponent(method)}`;
+      }
+
+      if (!url) {
+        const fb = computeFallbackTimings(offsetMin);
+        applyTimingsToUI(fb, 0);
+        statusEl.textContent = "Add an area or location for live timings";
+        return;
+      }
+
+      statusEl.textContent = "Updating prayer timings...";
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 6000);
+
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        const rawTimings = json && json.data && json.data.timings;
+        if (!rawTimings) throw new Error("Missing timings");
+
+        const clean = {};
+        for (const p of PRAYERS) {
+          const raw = String(rawTimings[p] || "").split(" ")[0];
+          clean[p] = /^\d{1,2}:\d{2}$/.test(raw) ? raw : computeFallbackTimings(0)[p];
+        }
+
+        if (seq !== lookupSeq) return;
+        state.salah.timingsCache = state.salah.timingsCache || {};
+        state.salah.timingsCache[cacheKey] = clean;
+        saveState();
+        applyTimingsToUI(clean, offsetMin);
+        statusEl.textContent = `Updated for ${dateStr}`;
+      } catch {
+        if (seq !== lookupSeq) return;
+        const cached = state.salah.timingsCache && state.salah.timingsCache[cacheKey];
+        const fallback = cached || computeFallbackTimings(0);
+        applyTimingsToUI(fallback, offsetMin);
+        statusEl.textContent = cached ? "Offline/timeout — using saved timings" : "Offline/timeout — using estimated timings";
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function applyTimingsToUI(rawMap, offsetMin) {
+      const container = document.getElementById("salahChecklist");
+      const todayKey = getTodayKey();
+      const dayChecks = state.salah.completed[todayKey] || {};
+      container.innerHTML = "";
+
+      PRAYERS.forEach(prayer => {
+        const checked = Boolean(dayChecks[prayer]);
+        const timeStr = applyOffsetToTimeStr(rawMap[prayer], offsetMin);
+        const card = document.createElement("div");
+        card.className = "salah-item" + (checked ? " done" : "");
+        card.innerHTML = `
+          <div class="salah-top">
+            <span class="salah-name">${prayer}</span>
+            <input type="checkbox" ${checked ? "checked" : ""} onchange="togglePrayerDone('${prayer}', this.checked)" style="width:auto;" />
+          </div>
+          <span class="salah-time">${timeStr}</span>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderSalahChecklist() {
+      const fb = computeFallbackTimings(0);
+      applyTimingsToUI(fb, Number(state.salah.offsetMin || 0));
+    }
+
+    function togglePrayerDone(prayer, isDone) {
+      const todayKey = getTodayKey();
+      state.salah.completed[todayKey] = state.salah.completed[todayKey] || {};
+      state.salah.completed[todayKey][prayer] = Boolean(isDone);
+      saveState();
+      refreshSalahTimings(false);
+    }
+
+    function copySalahTimings() {
+      const items = Array.from(document.querySelectorAll("#salahChecklist .salah-item"));
+      if (items.length === 0) return;
+      const lines = items.map(el => {
+        const name = el.querySelector(".salah-name").textContent;
+        const time = el.querySelector(".salah-time").textContent;
+        const done = el.classList.contains("done") ? " (Done)" : "";
+        return `${name}: ${time}${done}`;
+      });
+      const headerParts = [state.salah.mosque, state.salah.area, formatDateKeyHuman(getTodayKey())].filter(Boolean);
+      const text = `${headerParts.join(" · ")}\n${lines.join("\n")}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied Salah timings")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied Salah timings");
+      } catch {
+        showToast("Could not copy automatically");
+      }
+      ta.remove();
+    }
+
+    // JOURNAL
+    function setJournalFormat(fmt) {
+      state.journalFormat = fmt === "thread" ? "thread" : "notebook";
+      saveState();
+      renderJournal();
+    }
+
+    function setNotebookStyle(style) {
+      state.notebookStyle = style;
+      saveState();
+      renderJournal();
+    }
+
+    function saveNotebookEntry() {
+      const text = (document.getElementById("journalNotebookText").value || "").trim();
+      const gratitude = (document.getElementById("journalGratitudeInput").value || "").trim();
+      state.notebookDraft = text;
+
+      if (text || gratitude) {
+        state.notebookEntries.unshift({
+          id: Date.now(),
+          dateKey: getTodayKey(),
+          timestamp: new Date().toISOString(),
+          text,
+          gratitude: state.showGratitude ? gratitude : ""
+        });
+        if (state.notebookEntries.length > 100) state.notebookEntries.length = 100;
+        document.getElementById("journalGratitudeInput").value = "";
+      }
+
+      saveState();
+      document.getElementById("journalSavedStatus").textContent = "Saved locally";
+      showToast("Journal saved");
+      renderRecentNotebookEntries();
+    }
+
+    function addThreadMessage() {
+      const inp = document.getElementById("threadMessageInput");
+      const text = (inp.value || "").trim();
+      if (!text) return;
+      state.threadMessages.push({
+        id: Date.now(),
+        text,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      if (state.threadMessages.length > 200) state.threadMessages.shift();
+      inp.value = "";
+      saveState();
+      renderThreadMessages();
+    }
+
+    function renderThreadMessages() {
+      const list = document.getElementById("journalThreadList");
+      list.innerHTML = "";
+      if (!state.threadMessages || state.threadMessages.length === 0) {
+        list.innerHTML = `<div class="small-note">No messages yet. Write a quick line to yourself below.</div>`;
+        return;
+      }
+      state.threadMessages.forEach(m => {
+        const div = document.createElement("div");
+        div.className = "thread-msg";
+        div.innerHTML = `${escapeHtml(m.text)}<div class="thread-time">${escapeHtml(m.time || "")}</div>`;
+        list.appendChild(div);
+      });
+      list.scrollTop = list.scrollHeight;
+    }
+
+    function renderRecentNotebookEntries() {
+      const wrap = document.getElementById("recentNotebookEntries");
+      if (!state.notebookEntries || state.notebookEntries.length === 0) {
+        wrap.textContent = "No saved notebook entries yet.";
+        return;
+      }
+      wrap.innerHTML = state.notebookEntries.slice(0, 6).map(entry => {
+        const grat = entry.gratitude ? `<div class="small-note" style="margin-top:4px;">Grateful for: ${escapeHtml(entry.gratitude)}</div>` : "";
+        return `
+          <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+            <div class="small-note">${formatDateKeyHuman(entry.dateKey)}</div>
+            <div style="margin-top:4px;">${escapeHtml(entry.text || "")}</div>
+            ${grat}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderJournal() {
+      const isThread = state.journalFormat === "thread";
+      document.getElementById("jFormatNotebookBtn").classList.toggle("active", !isThread);
+      document.getElementById("jFormatThreadBtn").classList.toggle("active", isThread);
+      document.getElementById("journalNotebookPanel").classList.toggle("hidden", isThread);
+      document.getElementById("journalThreadPanel").classList.toggle("hidden", !isThread);
+      document.getElementById("notebookControls").classList.toggle("hidden", isThread);
+
+      const paper = document.getElementById("journalPaperSurface");
+      paper.className = `journal-notebook ${state.notebookStyle || "ruled"}`;
+      document.querySelectorAll("[data-paper]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-paper") === state.notebookStyle);
+      });
+
+      document.getElementById("journalNotebookText").value = state.notebookDraft || "";
+      document.getElementById("journalGratitudeRow").classList.toggle("hidden", !state.showGratitude);
+
+      renderThreadMessages();
+      renderRecentNotebookEntries();
+    }
+
+    // SUMMARY
+    function renderSummary() {
+      const calStats = computeCalendarStats();
+      const checkins = state.checkins || [];
+      document.getElementById("sumCheckinsCount").textContent = String(checkins.length);
+      document.getElementById("sumBounceCount").textContent = String(calStats.bounceBacks);
+
+      if (checkins.length > 0) {
+        const avg = (checkins.reduce((acc, c) => acc + Number(c.intensity || 0), 0) / checkins.length).toFixed(1);
+        document.getElementById("sumAvgIntensity").textContent = avg;
+      } else {
+        document.getElementById("sumAvgIntensity").textContent = "—";
+      }
+
+      const tagCounts = {};
+      checkins.forEach(c => {
+        (c.triggers || []).forEach(t => {
+          tagCounts[t] = (tagCounts[t] || 0) + 1;
+        });
+      });
+
+      const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
+      if (sortedTags.length > 0) {
+        document.getElementById("sumTopTrigger").textContent = sortedTags[0][0];
+        document.getElementById("summaryInsights").textContent =
+          `Your most tagged context is "${sortedTags[0][0]}" (${sortedTags[0][1]}x). Active clean run: ${calStats.currentRun} day(s); bounce-backs: ${calStats.bounceBacks}.`;
+      } else {
+        document.getElementById("sumTopTrigger").textContent = "None yet";
+        document.getElementById("summaryInsights").textContent =
+          `Active clean run: ${calStats.currentRun} day(s); longest run: ${calStats.bestRun} day(s); bounce-backs: ${calStats.bounceBacks}.`;
+      }
+    }
+
+    // GROUNDING & DELAY MODALS
+    function openGroundingModal(idx = 0) {
+      groundingIndex = ((idx % GROUNDING_STEPS.length) + GROUNDING_STEPS.length) % GROUNDING_STEPS.length;
+      renderGroundingStep();
+      openModal("groundingModal");
+    }
+
+    function stepGrounding(delta) {
+      groundingIndex = ((groundingIndex + delta) % GROUNDING_STEPS.length + GROUNDING_STEPS.length) % GROUNDING_STEPS.length;
+      renderGroundingStep();
+    }
+
+    function renderGroundingStep() {
+      const step = GROUNDING_STEPS[groundingIndex];
+      document.getElementById("groundingStepTitle").textContent = step.title;
+      document.getElementById("groundingStepCounter").textContent = `Step ${groundingIndex + 1} of ${GROUNDING_STEPS.length}`;
+      document.getElementById("groundingStepBody").textContent = step.body;
+    }
+
+    function openDelayModal() {
+      renderDelayClock();
+      openModal("delayModal");
+    }
+
+    function setDelayDuration(sec) {
+      stopDelayInterval();
+      delayTotalSec = sec;
+      delayRemainingSec = sec;
+      document.getElementById("delayPreset5").classList.toggle("active", sec === 300);
+      document.getElementById("delayPreset10").classList.toggle("active", sec === 600);
+      document.getElementById("delayStartPauseBtn").textContent = "Start";
+      renderDelayClock();
+    }
+
+    function toggleDelayTimer() {
+      if (delayInterval) {
+        stopDelayInterval();
+        document.getElementById("delayStartPauseBtn").textContent = "Resume";
+      } else {
+        if (delayRemainingSec <= 0) delayRemainingSec = delayTotalSec;
+        document.getElementById("delayStartPauseBtn").textContent = "Pause";
+        delayInterval = setInterval(() => {
+          delayRemainingSec--;
+          renderDelayClock();
+          if (delayRemainingSec <= 0) {
+            stopDelayInterval();
+            document.getElementById("delayStartPauseBtn").textContent = "Start";
+            document.getElementById("delayPromptText").textContent = "Timer complete. Notice how you feel right now.";
+            showToast("Delay timer complete");
+          }
+        }, 1000);
+      }
+    }
+
+    function resetDelayTimer() {
+      stopDelayInterval();
+      delayRemainingSec = delayTotalSec;
+      document.getElementById("delayStartPauseBtn").textContent = "Start";
+      document.getElementById("delayPromptText").textContent = "Unclench your jaw, drop your shoulders, and breathe slowly.";
+      renderDelayClock();
+    }
+
+    function stopDelayInterval() {
+      if (delayInterval) {
+        clearInterval(delayInterval);
+        delayInterval = null;
+      }
+    }
+
+    function renderDelayClock() {
+      const mins = String(Math.floor(Math.max(0, delayRemainingSec) / 60)).padStart(2, "0");
+      const secs = String(Math.max(0, delayRemainingSec) % 60).padStart(2, "0");
+      document.getElementById("delayCountdownLabel").textContent = `${mins}:${secs}`;
+    }
+
+    // SETTINGS & BACKUP
+    function syncSettingsInputs() {
+      document.getElementById("settingsNameInput").value = state.preferredName || "";
+      document.getElementById("settingsCalendarToggle").checked = Boolean(state.showCalendar);
+      document.getElementById("settingsGratitudeToggle").checked = Boolean(state.showGratitude);
+
+      document.querySelectorAll("#settingsModePills .choice-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-mode") === state.reflectionMode);
+      });
+
+      renderCustomReflections();
+    }
+
+    function updatePreferredName(val) {
+      state.preferredName = (val || "").trim();
+      saveState();
+      document.getElementById("greetingText").textContent = state.preferredName || "Welcome";
+      showToast("Name updated");
+    }
+
+    function setReflectionMode(mode) {
+      state.reflectionMode = mode;
+      saveState();
+      syncSettingsInputs();
+      rollReflection();
+      showToast("Reflection lens updated");
+    }
+
+    function toggleCalendarFeature(enabled) {
+      state.showCalendar = Boolean(enabled);
+      saveState();
+      renderHome();
+    }
+
+    function toggleGratitudeFeature(enabled) {
+      state.showGratitude = Boolean(enabled);
+      saveState();
+      renderJournal();
+    }
+
+    function addCustomReflection() {
+      const text = (document.getElementById("customRefText").value || "").trim();
+      const source = (document.getElementById("customRefSource").value || "").trim();
+      if (!text) return;
+      state.customReflections.unshift({ text, source: source || "Custom" });
+      document.getElementById("customRefText").value = "";
+      document.getElementById("customRefSource").value = "";
+      saveState();
+      renderCustomReflections();
+      rollReflection();
+      showToast("Added reflection");
+    }
+
+    function removeCustomReflection(idx) {
+      state.customReflections.splice(idx, 1);
+      saveState();
+      renderCustomReflections();
+      rollReflection();
+    }
+
+    function renderCustomReflections() {
+      const list = document.getElementById("customReflectionsList");
+      if (!state.customReflections || state.customReflections.length === 0) {
+        list.innerHTML = `<div class="small-note">No custom reflections added yet.</div>`;
+        return;
+      }
+      list.innerHTML = state.customReflections.map((item, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border);">
+          <div>
+            <div>${escapeHtml(item.text)}</div>
+            <div class="small-note">${escapeHtml(item.source || "Custom")}</div>
+          </div>
+          <button type="button" class="ghost small" onclick="removeCustomReflection(${idx})">Remove</button>
+        </div>
+      `).join("");
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `awba-backup-${getTodayKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Backup exported");
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          state = deepMerge(structuredClone(DEFAULT_STATE), parsed);
+          saveState();
+          applyTheme(state.theme);
+          renderAllMainViews();
+          showToast("Backup restored");
+        } catch {
+          showToast("Invalid backup file");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function openResetModal() {
+      openModal("resetModal");
+    }
+
+    function confirmResetAllData() {
+      stopDelayInterval();
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      pinInput = "";
+      pendingSetupPin = null;
+      pinSetupStage = "create";
+      closeModal("resetModal");
+      applyTheme(state.theme);
+      showPinGate("Create Your PIN", "Choose a 4-digit or 6-digit PIN to lock Awba.");
+      showToast("Local data reset");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    initApp();
   </script>
 </body>
 </html>
